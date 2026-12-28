@@ -16,7 +16,7 @@ cp studio/.env.example studio/.env
 npm run dev
 ```
 
-Sida køyrer på http://localhost:5173. Utan Sanity-prosjekt brukar ho dømeinnhald som er merkt som døme.
+Sida køyrer på http://localhost:5173. Sanity-prosjektet er `ottu0bcu`, dataset `production`. Når prosjektet er tomt, viser sida dømeinnhald som er merkt som døme.
 
 Studio:
 
@@ -24,20 +24,18 @@ Studio:
 npm run dev:studio
 ```
 
-Studio køyrer på http://localhost:3333 når `SANITY_STUDIO_PROJECT_ID` er sett.
+Studio køyrer på http://localhost:3333.
 
 ## Sanity-prosjekt
 
-Dette repoet opprettar ikkje Sanity-prosjektet. Brukaren må:
+Fjordly brukar prosjekt `ottu0bcu` og dataset `production`. Holmely-prosjektet `tl1nn62y` skal ikkje brukast.
 
-1. Logge inn på [sanity.io/manage](https://www.sanity.io/manage) og opprette eit nytt prosjekt, til dømes «Fjordly».
-2. Ikkje bruke Holmely-prosjektet `tl1nn62y`.
-3. Setje `SANITY_STUDIO_PROJECT_ID` og `SANITY_STUDIO_DATASET` i `studio/.env`.
-4. Setje `PUBLIC_SANITY_PROJECT_ID` og `PUBLIC_SANITY_DATASET` i `web/.env`.
-5. Lage ein API-token med skrivetilgang og setje `SANITY_API_TOKEN` i `web/.env` dersom bookingførespurnader skal lagrast i Sanity.
-6. Legge inn CORS-origins for lokal utvikling og den seinare produksjonsadressa.
+1. Kopier `web/.env.example` til `web/.env` og `studio/.env.example` til `studio/.env`.
+2. Lage ein API-token med skrivetilgang og setje `SANITY_API_TOKEN` i `web/.env` dersom bookingførespurnader skal lagrast i Sanity. Token skal ikkje inn i git.
+3. Legge inn CORS-origins for lokal utvikling og den seinare produksjonsadressa.
+4. Publisere skjemaet frå `studio/` og leggje inn godkjent innhald.
 
-Til prosjekt-ID er sett, viser sida dømeinnhald. Det innhaldet er ikkje godkjent som publisert fakta.
+Til innhald er publisert, viser sida dømeinnhald. Det innhaldet er ikkje godkjent som publisert fakta.
 
 ## Det som framleis må stadfestast
 

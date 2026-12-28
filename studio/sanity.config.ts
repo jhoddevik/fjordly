@@ -5,19 +5,17 @@ import {nbNOLocale} from '@sanity/locale-nb-no'
 import {schemaTypes} from './schemas'
 import {structure} from './structure'
 
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ottu0bcu'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 
-if (!projectId) {
-  console.warn(
-    'SANITY_STUDIO_PROJECT_ID manglar. Opprett eit eige Sanity-prosjekt for Fjordly og set IDen i studio/.env. Ikkje bruk Holmely-prosjektet tl1nn62y.',
-  )
+if (projectId === 'tl1nn62y') {
+  throw new Error('Fjordly skal ikkje bruke Holmely-prosjektet tl1nn62y.')
 }
 
 export default defineConfig({
   name: 'fjordly',
   title: 'Fjordly',
-  projectId: projectId || 'placeholder',
+  projectId,
   dataset,
   plugins: [structureTool({structure}), visionTool(), nbNOLocale()],
   schema: {

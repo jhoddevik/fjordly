@@ -2,4 +2,4 @@
 
 SvelteKit-sida for Fjordly. Sjå rot-README for oppsett.
 
-Utan `PUBLIC_SANITY_PROJECT_ID` brukar sida dømeinnhald.
+Sida les frå Sanity-prosjekt `ottu0bcu`, dataset `production`. Når prosjektet er tomt, brukar ho dømeinnhald.
