@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply bg-beige text-burgunder font-sans antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-heading;
+	}
+}
+
+.prose-fjordly h2,
+.prose-fjordly h3 {
+	@apply font-heading text-burgunder mt-8 mb-3;
+}
+
+.prose-fjordly p {
+	@apply font-serif text-burgunder/90 leading-relaxed mb-4;
+}
+
+.prose-fjordly ul {
+	@apply list-disc pl-5 mb-4 font-serif;
+}
+
+.prose-fjordly a {
+	@apply underline hover:text-oransje;
+}

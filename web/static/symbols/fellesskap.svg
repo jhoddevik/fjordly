@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="1440"
+   height="1440"
+   viewBox="0 0 1440 1440"
+   sodipodi:docname="Mennesker-Rødbrun.svg"
+   inkscape:version="1.4.2 (ebf0e940, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.018055556"
+     inkscape:cx="720"
+     inkscape:cy="720"
+     inkscape:window-width="896"
+     inkscape:window-height="245"
+     inkscape:window-x="221"
+     inkscape:window-y="40"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="g1">
+    <inkscape:page
+       x="0"
+       y="0"
+       inkscape:label="1"
+       id="page1"
+       width="1440"
+       height="1440"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <g
+     id="g1"
+     inkscape:groupmode="layer"
+     inkscape:label="1">
+    <g
+       id="group-R5">
+      <path
+         id="path2"
+         d="m 8015.87,7191.92 h -0.01 c -709.28,0 -1284.26,-574.98 -1284.26,-1284.27 v -977.66 c 0,709.28 -574.98,1284.26 -1284.28,1284.26 -709.28,0 -1284.27,-574.98 -1284.27,-1284.26 V 3645.72 c 0,709.28 -574.98,1284.27 -1284.26,1284.27 h -0.02 C 2169.5,4929.99 1594.52,4355 1594.52,3645.72 V 1383.78 H 4163.05 6731.6 v 0 c 1418.57,0 2568.53,1149.97 2568.53,2568.54 v 1955.33 c 0,709.29 -574.98,1284.27 -1284.26,1284.27"
+         style="fill:#b93e20;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(0.13333333,0,0,-0.13333333,0,1440)" />
+      <path
+         id="path3"
+         d="m 5447.32,6419.5 c 499.78,0 904.92,405.14 904.92,904.91 0,499.78 -405.14,904.91 -904.92,904.91 -499.76,0 -904.91,-405.13 -904.91,-904.91 0,-499.77 405.15,-904.91 904.91,-904.91"
+         style="fill:#b93e20;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(0.13333333,0,0,-0.13333333,0,1440)" />
+      <path
+         id="path4"
+         d="m 2878.79,5148.08 c 499.76,0 904.91,405.14 904.91,904.91 0,499.76 -405.15,904.91 -904.91,904.91 -499.78,0 -904.92,-405.15 -904.92,-904.91 0,-499.77 405.14,-904.91 904.92,-904.91"
+         style="fill:#b93e20;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(0.13333333,0,0,-0.13333333,0,1440)" />
+      <path
+         id="path5"
+         d="m 8015.86,7431.19 c 499.77,0 904.92,405.14 904.92,904.92 0,499.76 -405.15,904.91 -904.92,904.91 -499.76,0 -904.91,-405.15 -904.91,-904.91 0,-499.78 405.15,-904.92 904.91,-904.92"
+         style="fill:#b93e20;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(0.13333333,0,0,-0.13333333,0,1440)" />
+    </g>
+  </g>
+</svg>

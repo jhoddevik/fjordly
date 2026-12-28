@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Plasshaldar: fjord">
+  <rect width="1200" height="800" fill="#f2e2d4"/>
+  <rect y="420" width="1200" height="380" fill="#a9b6f3"/>
+  <path d="M0 430 C 180 360, 320 470, 500 400 C 700 320, 860 430, 1200 370 L 1200 520 L 0 520 Z" fill="#15337c"/>
+  <path d="M0 500 C 220 450, 400 540, 620 480 C 840 420, 1000 520, 1200 470 L 1200 800 L 0 800 Z" fill="#6c2422" opacity="0.18"/>
+  <circle cx="980" cy="140" r="54" fill="#f1662c"/>
+</svg>

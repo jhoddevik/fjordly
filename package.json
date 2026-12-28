@@ -1,0 +1,13 @@
+{
+	"name": "fjordly",
+	"private": true,
+	"description": "Fjordly Ungdomssenter — SvelteKit-nettstad og Sanity Studio",
+	"scripts": {
+		"dev": "npm run dev --prefix web",
+		"dev:studio": "npm run dev --prefix studio",
+		"build": "npm run build --prefix web",
+		"build:studio": "npm run build --prefix studio",
+		"check": "npm run check --prefix web",
+		"install:all": "npm install --prefix web && npm install --prefix studio"
+	}
+}
