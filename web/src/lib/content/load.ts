@@ -121,15 +121,17 @@ export async function loadSide(
 	preview = false,
 	stega = preview
 ): Promise<{ side: Side | null; example: boolean }> {
-	const fallback = dummySide(slug);
+	// Demosida ligg berre som utkast. Publisert lasting skal ikkje falle tilbake til dømeinnhald.
+	if (slug === 'demo' && !preview) return { side: null, example: false };
+	const fallback = slug === 'demo' ? null : dummySide(slug);
 	const client = getSanityClient(preview, stega);
-	if (!client) return { side: fallback, example: true };
+	if (!client) return { side: fallback, example: Boolean(fallback) };
 	try {
 		const data = await client.fetch<Side | null>(SIDE_QUERY, { slug });
 		if (!data?.seksjoner?.length) return { side: fallback, example: Boolean(fallback) };
 		return { side: reinStyreverdiar(data), example: false };
 	} catch {
-		return { side: fallback, example: true };
+		return { side: fallback, example: Boolean(fallback) };
 	}
 }
 
