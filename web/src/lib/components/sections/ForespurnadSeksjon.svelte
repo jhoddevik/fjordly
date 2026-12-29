@@ -1,8 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { stegaClean } from '@sanity/client/stega';
 	import Felt from '#lib/components/Felt.svelte';
 	import Valgruppe from '#lib/components/Valgruppe.svelte';
+	import type { Seksjon, SiteSettings } from '#lib/content/types';
 	import type { Leigeval } from '#lib/data/opptatt';
+	import { tryggLenkje } from '#lib/tryggLenkje';
+
+	let { seksjon, settings }: { seksjon: Seksjon; settings: SiteSettings } = $props();
 
 	const typar = ['Konfirmasjon', 'Minnesamvær', 'Anna selskap', 'Leir eller gruppetur', 'Kurs eller møte'];
 	const nattval = ['Ja', 'Nei', 'Nokre av oss'];
@@ -33,6 +38,10 @@
 	let sender = $state(false);
 
 	const talPersonar = $derived(Number.parseInt(tal, 10) || 0);
+	const telefonLenkje = $derived(stegaClean(settings.phone || '').replace(/\s/g, ''));
+	const epostLenkje = $derived(stegaClean(settings.email || ''));
+	const telefonHref = $derived(telefonLenkje ? tryggLenkje(`tel:+47${telefonLenkje}`) : null);
+	const epostHref = $derived(epostLenkje ? tryggLenkje(`mailto:${epostLenkje}`) : null);
 
 	const rom = $derived.by(() => {
 		let tekst = 'Skriv kor mange de blir, så ser du kva rom som passar.';
@@ -40,7 +49,7 @@
 		else if (talPersonar > 80) tekst = 'Med skyvedørene opne har vi plass til om lag 250 ved borda.';
 		else if (talPersonar > 25) tekst = 'Matsalen har plass til om lag 80 og passar godt for dykk.';
 		else if (talPersonar > 0) tekst = 'Peisestova har sofaplass til 25 og passar godt for dykk.';
-		if (natt === 'Ja' && talPersonar > 100) tekst += ' Vi har om lag 100 sengeplassar.';
+		if (natt === 'Ja' && talPersonar > 100) tekst += ' Sengetalet er [TAL SENGER].';
 		return tekst;
 	});
 
@@ -93,23 +102,19 @@
 			lagra = Boolean(data.stored);
 			sendt = true;
 		} catch {
-			feil = 'Førespurnaden vart ikkje send. Ring 57 85 32 25.';
+			feil = `Førespurnaden vart ikkje send. Ring ${settings.phone}.`;
 		} finally {
 			sender = false;
 		}
 	}
 </script>
 
-<svelte:head>
-	<title>Send førespurnad</title>
-</svelte:head>
-
 <div class="ramme skjema-side">
 	{#if sendt}
 		<div class="takk">
 			<img src="/bilete/hjarte-or.png" alt="" />
 			<h1 class="f-tittel">Takk, vi har fått førespurnaden</h1>
-			<p>Vi tek kontakt med ledig dato, forslag og pris. Hastar det, ring 57 85 32 25.</p>
+			<p>Vi tek kontakt med ledig dato, forslag og pris. Hastar det, ring {settings.phone}.</p>
 			<p>Dette er ikkje ei stadfesting av ledig plass, og det er ikkje teke imot betaling.</p>
 			{#if !lagra}
 				<p>Førespurnaden er motteken. Fjordly tek kontakt.</p>
@@ -120,9 +125,12 @@
 		<div class="skjema-oppsett">
 			<form class="skjema" onsubmit={send}>
 				<div class="skjema__intro">
-					<h1 class="f-tittel">Send førespurnad</h1>
-					<p>Fortel litt om planane, så får du eit tilbod frå oss. Du bind deg ikkje til noko.</p>
-					<p>Fjordly stadfestar kvar førespurnad. Skjemaet lovar ikkje ledig plass og tek ikkje imot betaling.</p>
+					<h1 class="f-tittel">{seksjon.tittel || 'Send førespurnad'}</h1>
+					<p>{seksjon.ingress || 'Fortel litt om planane, så får du eit tilbod frå oss. Du bind deg ikkje til noko.'}</p>
+					<p>
+						{seksjon.regel ||
+							'Fjordly stadfestar kvar førespurnad. Skjemaet lovar ikkje ledig plass og tek ikkje imot betaling.'}
+					</p>
 				</div>
 				<section>
 					<h2 class="f-h3">Kva gjeld det?</h2>
@@ -178,8 +186,12 @@
 				</div>
 				<div class="kontaktblokk">
 					<p>Vil du heller snakke med nokon?</p>
-					<a class="kontaktblokk__telefon" href="tel:+4757853225">57 85 32 25</a>
-					<a href="mailto:fjordly@normisjon.no">fjordly@normisjon.no</a>
+					{#if settings.phone && telefonHref}
+						<a class="kontaktblokk__telefon" href={telefonHref}>{settings.phone}</a>
+					{/if}
+					{#if settings.email && epostHref}
+						<a href={epostHref}>{settings.email}</a>
+					{/if}
 				</div>
 			</aside>
 		</div>

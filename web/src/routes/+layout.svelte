@@ -3,6 +3,7 @@
 	import Topp from '#lib/components/Topp.svelte';
 	import Botn from '#lib/components/Botn.svelte';
 	import DummyMerke from '#lib/components/DummyMerke.svelte';
+	import VisualEditing from '#lib/components/VisualEditing.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -14,10 +15,12 @@
 </svelte:head>
 
 <div class="f-side">
-	<Topp />
-	<DummyMerke show={data.example} />
+	<Topp lenkjer={data.navigasjon.hovudmeny} />
+	<DummyMerke show={data.example} preview={data.previewEnabled} manglarToken={data.previewManglarToken} />
 	<main>
 		{@render children()}
 	</main>
-	<Botn settings={data.settings} />
+	<Botn settings={data.settings} lenkjer={data.navigasjon.botnlenkjer} />
 </div>
+
+<VisualEditing enabled={data.previewEnabled} />

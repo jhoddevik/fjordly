@@ -1,13 +1,21 @@
 <script lang="ts">
 	import Kalender from '#lib/components/Kalender.svelte';
 	import Prisoverslag from '#lib/components/Prisoverslag.svelte';
-	import Prisrad from '#lib/components/Prisrad.svelte';
 	import Valgruppe from '#lib/components/Valgruppe.svelte';
-	import type { Leigeval } from '#lib/data/opptatt';
+	import type { Seksjon } from '#lib/content/types';
+	import type { Leigeval, OpptattPeriode } from '#lib/data/opptatt';
+	import type { Prislinje } from '#lib/data/prisar';
 	import { flyttManad, kryssarOpptatt, overslag } from '#lib/kalender';
-	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let {
+		seksjon,
+		periodar,
+		prisar
+	}: {
+		seksjon: Seksjon;
+		periodar: OpptattPeriode[];
+		prisar: Prislinje[];
+	} = $props();
 
 	let kva = $state<Leigeval>('Hus og hytter');
 	let mat = $state('De lagar maten');
@@ -25,7 +33,7 @@
 			kva,
 			mat,
 			tal: talPersonar,
-			prisar: data.prisar
+			prisar
 		})
 	);
 
@@ -42,14 +50,14 @@
 	function velKva(verdi: string) {
 		const neste = verdi as Leigeval;
 		kva = neste;
-		if (fra && kryssarOpptatt(fra, til || fra, neste, data.periodar)) {
+		if (fra && kryssarOpptatt(fra, til || fra, neste, periodar)) {
 			fra = null;
 			til = null;
 		}
 	}
 
 	function velDag(dag: string) {
-		if (fra && !til && dag >= fra && !kryssarOpptatt(fra, dag, kva, data.periodar)) {
+		if (fra && !til && dag >= fra && !kryssarOpptatt(fra, dag, kva, periodar)) {
 			til = dag;
 			return;
 		}
@@ -64,15 +72,14 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Ledige datoar og prisar</title>
-</svelte:head>
-
 <section class="ramme kalender-side">
 	<div class="kalender-side__intro">
-		<h1 class="f-tittel">Finn ein ledig dato</h1>
-		<p>Vel datoar og sjå kva det kjem på, om lag. Datoen er dykkar når vi har stadfesta.</p>
-		<p>Kalenderen viser ikkje alle bookingar. Berre kjende leirar og Fjordlydagen er merkte som opptekne i denne prototypen.</p>
+		<h1 class="f-tittel">{seksjon.tittel || 'Finn ein ledig dato'}</h1>
+		{#if seksjon.ingress}<p>{seksjon.ingress}</p>{/if}
+		<p>
+			{seksjon.merknad ||
+				'Kalenderen viser ikkje alle bookingar. Berre kjende leirar og Fjordlydagen er merkte som opptekne i denne prototypen.'}
+		</p>
 	</div>
 	<div class="kalender-oppsett">
 		<div class="kalender-hovud">
@@ -88,7 +95,7 @@
 						<button class="f-pil" type="button" aria-label="Neste månad" onclick={() => flytt(1)}>›</button>
 					</div>
 				</div>
-				<Kalender {ar} {manad} {kva} {fra} {til} periodar={data.periodar} onvel={velDag} />
+				<Kalender {ar} {manad} {kva} {fra} {til} {periodar} onvel={velDag} />
 				<div class="kalender-teiknforklaring">
 					<span class="kalender-teikn"><span aria-hidden="true"></span>Ledig</span>
 					<span class="kalender-teikn kalender-teikn--delvis"><span aria-hidden="true"></span>Berre hyttene er ledige</span>
@@ -116,19 +123,5 @@
 			sum={rekning.sum}
 			href={forespurnadHref}
 		/>
-	</div>
-</section>
-
-<section class="band band--rosa">
-	<div class="ramme prisar-band">
-		<div class="prisar-band__tekst">
-			<h2 class="f-h2">Prisar</h2>
-			<p class="f-tekst">Same prisar som i overslaget. Spør oss om selskapsmat, eller om de er ei stor gruppe.</p>
-		</div>
-		<div class="prisar-band__liste f-rader">
-			{#each data.prisar as linje}
-				<Prisrad {linje} />
-			{/each}
-		</div>
 	</div>
 </section>

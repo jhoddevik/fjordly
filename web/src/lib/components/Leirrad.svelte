@@ -1,7 +1,9 @@
 <script lang="ts">
 	import type { Leir } from '#lib/content/types';
+	import { tryggLenkje } from '#lib/tryggLenkje';
 
 	let { leir }: { leir: Leir } = $props();
+	const href = $derived(tryggLenkje(leir.url));
 </script>
 
 <article class="leirrad">
@@ -13,5 +15,7 @@
 		<h3>{leir.namn}</h3>
 		<span class="leirrad__kven">{leir.kven}</span>
 	</div>
-	<a class="f-knapp" href={leir.url}>{leir.knapp}</a>
+	{#if href}
+		<a class="f-knapp" {href}>{leir.knapp}</a>
+	{/if}
 </article>

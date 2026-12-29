@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {tryggLenkje} from '../../shared/trygg-lenkje.mjs'
 
 export default defineType({
   name: 'arrangement',
@@ -30,6 +31,13 @@ export default defineType({
       title: 'Lenkje til pameldinger.no',
       type: 'url',
       description: 'Påmelding skjer hos Acta. Fjordly tek ikkje imot påmelding eller betaling.',
+      validation: (Rule) =>
+        Rule.custom((value: unknown) => {
+          if (value === undefined || value === null || value === '') return true
+          return tryggLenkje(String(value))
+            ? true
+            : 'Adressa må vere https, http, mailto, tel eller ein sti som startar med /.'
+        }),
     }),
     defineField({name: 'knapp', title: 'Knappetekst', type: 'string', initialValue: 'Meld på'}),
     defineField({name: 'visPaFramsida', title: 'Vis på framsida', type: 'boolean', initialValue: true}),

@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import type { NavLenkje } from '#lib/content/types';
+	import { tryggLenkje } from '#lib/tryggLenkje';
 
+	let { lenkjer }: { lenkjer: NavLenkje[] } = $props();
 	let open = $state(false);
 
-	const lenkjer = [
-		{ href: '/leirar', tekst: 'Leirar og arrangement' },
-		{ href: '/overnatting', tekst: 'Overnatting' },
-		{ href: '/selskap', tekst: 'Selskap og møte' },
-		{ href: '/ledige-datoar', tekst: 'Ledige datoar' }
-	];
+	function hrefAv(lenkje: NavLenkje): string | null {
+		return tryggLenkje(lenkje.href);
+	}
 
 	function aktiv(href: string): boolean {
 		return page.url.pathname === href;
@@ -22,9 +22,14 @@
 		</a>
 		<nav class="hovudmeny" aria-label="Hovudmeny">
 			{#each lenkjer as lenkje}
-				<a href={lenkje.href} aria-current={aktiv(lenkje.href) ? 'page' : undefined}>{lenkje.tekst}</a>
+				{#if hrefAv(lenkje)}
+					{#if lenkje.knapp}
+						<a class="f-knapp" href={hrefAv(lenkje)}>{lenkje.tekst}</a>
+					{:else}
+						<a href={hrefAv(lenkje)} aria-current={aktiv(hrefAv(lenkje) || '') ? 'page' : undefined}>{lenkje.tekst}</a>
+					{/if}
+				{/if}
 			{/each}
-			<a class="f-knapp" href="/forespurnad">Send førespurnad</a>
 		</nav>
 		<button
 			class="menyknapp"
@@ -39,13 +44,18 @@
 	{#if open}
 		<nav id="mobilmeny" class="mobilmeny mobilmeny--open" aria-label="Mobilmeny">
 			{#each lenkjer as lenkje}
-				<a
-					href={lenkje.href}
-					aria-current={aktiv(lenkje.href) ? 'page' : undefined}
-					onclick={() => (open = false)}>{lenkje.tekst}</a
-				>
+				{#if hrefAv(lenkje)}
+					{#if lenkje.knapp}
+						<a class="f-knapp" href={hrefAv(lenkje)} onclick={() => (open = false)}>{lenkje.tekst}</a>
+					{:else}
+						<a
+							href={hrefAv(lenkje)}
+							aria-current={aktiv(hrefAv(lenkje) || '') ? 'page' : undefined}
+							onclick={() => (open = false)}>{lenkje.tekst}</a
+						>
+					{/if}
+				{/if}
 			{/each}
-			<a class="f-knapp" href="/forespurnad" onclick={() => (open = false)}>Send førespurnad</a>
 		</nav>
 	{/if}
 </header>

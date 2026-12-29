@@ -12,7 +12,7 @@ export default defineType({
       title: 'Sengetal',
       type: 'string',
       initialValue: '[TAL SENGER]',
-      description: 'La stå [TAL SENGER] til talet er stadfesta. Ikkje finn på tal.',
+      description: 'La stå [TAL SENGER] til talet er stadfesta. Ikkje finn på tal. Romplanen frå 2022 ligg som eige utkast.',
     }),
   ],
 })

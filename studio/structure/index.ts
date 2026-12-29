@@ -1,14 +1,24 @@
 import type {StructureResolver} from 'sanity/structure'
-import {CalendarIcon, CogIcon, HomeIcon, EnvelopeIcon, TagIcon} from '@sanity/icons'
+import {CalendarIcon, CogIcon, HomeIcon, EnvelopeIcon, TagIcon, MenuIcon, DocumentsIcon, DocumentIcon} from '@sanity/icons'
 
 export const structure: StructureResolver = (S) =>
   S.list()
     .title('Innhald')
     .items([
       S.listItem()
-        .title('Innstillingar')
+        .title('Oppsett')
         .icon(CogIcon)
-        .child(S.document().schemaType('siteSettings').documentId('siteSettings').title('Innstillingar')),
+        .child(S.document().schemaType('siteSettings').documentId('siteSettings').title('Oppsett')),
+      S.listItem()
+        .title('Navigasjon')
+        .icon(MenuIcon)
+        .child(S.document().schemaType('navigasjon').documentId('navigasjon').title('Navigasjon')),
+      S.listItem().title('Sider').icon(DocumentsIcon).child(S.documentTypeList('side').title('Sider')),
+      S.listItem()
+        .title('Romplan (utkast)')
+        .icon(DocumentIcon)
+        .child(S.document().schemaType('romplan').documentId('romplan').title('Romplan')),
+      S.divider(),
       S.listItem().title('Leirar og arrangement').icon(CalendarIcon).child(S.documentTypeList('arrangement').title('Leirar og arrangement')),
       S.listItem().title('Hytter').icon(HomeIcon).child(S.documentTypeList('hytte').title('Hytter')),
       S.divider(),
