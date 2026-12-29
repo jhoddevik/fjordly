@@ -6,22 +6,8 @@ import { dummyNavigasjon } from '#lib/data/navigasjon';
 import { dummySide } from '#lib/data/sider';
 import { opptattePeriodar, type OpptattOmfang, type OpptattPeriode } from '#lib/data/opptatt';
 import { prisar as dummyPrisar, type Prislinje, type Prisnokkel } from '#lib/data/prisar';
+import { dagManad } from './dato';
 import type { Hytte, Leir, Leirgruppe, Navigasjon, Side, SiteSettings } from './types';
-
-const MANADER = [
-	'januar',
-	'februar',
-	'mars',
-	'april',
-	'mai',
-	'juni',
-	'juli',
-	'august',
-	'september',
-	'oktober',
-	'november',
-	'desember'
-];
 
 const SIDE_PROJEKSJON = `{
 	_id,
@@ -41,22 +27,6 @@ const SIDE_QUERY = `*[_type == "side" && slug.current == $slug][0]${SIDE_PROJEKS
 
 // Demosida kan liggje som utkast utan slug dersom Studio opna eit tomt dokument.
 const DEMO_QUERY = `*[_type == "side" && (slug.current == "demo" || _id in ["side-demo", "drafts.side-demo"])] | order(count(seksjoner) desc)[0]${SIDE_PROJEKSJON}`;
-
-function dagManad(fra: string, til: string): { dag: string; manad: string; framsidedato: string; framsidemanad: string } {
-	const fraDag = Number(fra.slice(8));
-	const tilDag = Number(til.slice(8));
-	const manad = MANADER[Number(fra.slice(5, 7)) - 1] || '';
-	const ar = fra.slice(0, 4);
-	if (fra === til) {
-		return { dag: `${fraDag}.`, manad: `${manad} ${ar}`, framsidedato: `${fraDag}.`, framsidemanad: manad };
-	}
-	return {
-		dag: `${fraDag}.–${tilDag}.`,
-		manad: `${manad} ${ar}`,
-		framsidedato: `${fraDag}.–${tilDag}.`,
-		framsidemanad: manad
-	};
-}
 
 export async function loadSiteSettings(
 	preview = false,
@@ -154,16 +124,16 @@ export async function loadLeirar(
 				gruppe?: Leirgruppe;
 				startDate?: string;
 				endDate?: string;
+				startTime?: string;
+				endTime?: string;
 				kven?: string;
 				externalRegistrationUrl?: string;
 				knapp?: string;
 				visPaFramsida?: boolean;
-				datoTekst?: string;
-				manadTekst?: string;
 			}>
 		>(
 			`*[_type == "arrangement"] | order(startDate asc){
-				_id, title, gruppe, startDate, endDate, kven, externalRegistrationUrl, knapp, visPaFramsida, datoTekst, manadTekst
+				_id, title, gruppe, startDate, endDate, startTime, endTime, kven, externalRegistrationUrl, knapp, visPaFramsida
 			}`
 		);
 		if (!rows?.length) return { items: dummyLeirar, example: true };
@@ -172,20 +142,20 @@ export async function loadLeirar(
 			items: reinStyreverdiar(rows).map((row) => {
 				const fra = (row.startDate || '').slice(0, 10);
 				const til = (row.endDate || row.startDate || '').slice(0, 10);
-				const dato = dagManad(fra, til);
+				const dato = dagManad(fra, til, row.startTime, row.endTime);
 				return {
 					id: row._id,
 					namn: row.title || 'Arrangement',
 					gruppe: row.gruppe || 'vaksen',
 					fra,
 					til,
-					dag: row.datoTekst || dato.dag,
-					manad: row.manadTekst || dato.manad,
+					dag: dato.dag,
+					manad: dato.manad,
 					kven: row.kven || '',
 					url: tryggLenkje(row.externalRegistrationUrl) || tryggLenkje('https://actasof.pameldinger.no/nb') || '',
 					knapp: row.knapp || 'Meld på',
-					framsidedato: row.datoTekst || dato.framsidedato,
-					framsidemanad: row.manadTekst || dato.framsidemanad,
+					framsidedato: dato.framsidedato,
+					framsidemanad: dato.framsidemanad,
 					framme: row.visPaFramsida !== false
 				};
 			})

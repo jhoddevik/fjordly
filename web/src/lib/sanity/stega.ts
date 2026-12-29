@@ -29,6 +29,8 @@ const STYRE_NOKLAR = new Set([
 	'til',
 	'startDate',
 	'endDate',
+	'startTime',
+	'endTime',
 	'phone',
 	'email',
 	'nokkel',

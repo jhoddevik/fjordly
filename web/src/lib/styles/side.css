@@ -368,6 +368,11 @@ a.f-knapp--rosa:hover {
 	line-height: 1.05;
 }
 
+.neste__dato--lang {
+	font-size: 28px;
+	line-height: 1.15;
+}
+
 .neste__dato span {
 	font-size: 26px;
 }
@@ -499,6 +504,11 @@ a.f-knapp--rosa:hover {
 .leirrad__dagar {
 	font-size: 52px;
 	line-height: 1.15;
+}
+
+.leirrad__dagar--lang {
+	font-size: 28px;
+	line-height: 1.2;
 }
 
 .leirrad__manad {

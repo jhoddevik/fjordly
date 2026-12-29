@@ -1,3 +1,4 @@
+import { dagManad } from '#lib/content/dato';
 import type { Hytte, Leir, SiteSettings } from '#lib/content/types';
 
 export const dummySettings: SiteSettings = {
@@ -21,68 +22,58 @@ export const dummySettings: SiteSettings = {
 	bubil: 'Vi har ikkje bubilparkering. Fjordsight camping ligg ti minutt unna.'
 };
 
+function medDato(
+	leir: Omit<Leir, 'dag' | 'manad' | 'framsidedato' | 'framsidemanad'>
+): Leir {
+	return { ...leir, ...dagManad(leir.fra, leir.til) };
+}
+
 export const dummyLeirar: Leir[] = [
-	{
+	medDato({
 		id: 'minileir',
 		namn: 'Minileir',
 		gruppe: 'barn',
 		fra: '2027-02-05',
 		til: '2027-02-07',
-		dag: '5.–7.',
-		manad: 'februar 2027',
 		kven: '4 år til 3. klasse, med følgje',
 		url: 'https://actasof.pameldinger.no/nb',
 		knapp: 'Meld på',
-		framsidedato: '5.–7.',
-		framsidemanad: 'februar',
 		framme: true
-	},
-	{
+	}),
+	medDato({
 		id: 'tweensleir',
 		namn: 'Tweensleir',
 		gruppe: 'barn',
 		fra: '2027-02-20',
 		til: '2027-02-22',
-		dag: '20.–22.',
-		manad: 'februar 2027',
 		kven: '4. til 7. klasse',
 		url: 'https://actasof.pameldinger.no/nb',
 		knapp: 'Meld på',
-		framsidedato: '20.–22.',
-		framsidemanad: 'februar',
 		framme: true
-	},
-	{
+	}),
+	medDato({
 		id: 'tenleir',
 		namn: 'Tenleir',
 		gruppe: 'ungdom',
 		fra: '2027-02-25',
 		til: '2027-02-28',
-		dag: '25.–28.',
-		manad: 'februar 2027',
 		kven: '13 til 19 år',
 		url: 'https://actasof.pameldinger.no/nb',
 		knapp: 'Meld på',
-		framsidedato: '25.–28.',
-		framsidemanad: 'februar',
 		framme: true
-	},
-	{
+	}),
+	medDato({
 		id: 'fjordlydag',
 		namn: 'Fjordlydag',
 		gruppe: 'vaksen',
 		fra: '2027-01-28',
 		til: '2027-01-28',
-		dag: 'Torsdag',
-		manad: 'siste i månaden',
 		kven: 'Middag, møte og kaffi for alle som vil',
 		url: 'https://pameldinger.no/e/nnoirs',
 		knapp: 'Få varsel',
-		framsidedato: 'Torsdag',
-		framsidemanad: 'kvar månad',
 		frammeinfo: 'Siste torsdagen i månaden, med middag og møte',
 		framme: true
-	}
+	})
 ];
 
 export const dummyHytter: Hytte[] = [
