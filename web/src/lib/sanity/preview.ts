@@ -36,3 +36,40 @@ export async function previewCookieValid(value: string | undefined): Promise<boo
 	return same(value, await previewCookieValue());
 }
 
+function lokalHttp(url: URL): boolean {
+	return (
+		url.protocol === 'http:' &&
+		(url.hostname === 'localhost' ||
+			url.hostname === '127.0.0.1' ||
+			url.hostname === '::1' ||
+			url.hostname === '[::1]')
+	);
+}
+
+/** Presentation set cookie i iframe. SameSite=None krev Secure; localhost er trygg kontekst. */
+export function previewCookieAttrs(url: URL, request: Request) {
+	const secure = url.protocol === 'https:' || lokalHttp(url);
+	const partitioned =
+		secure &&
+		request.headers.get('sec-fetch-dest') === 'iframe' &&
+		request.headers.get('sec-fetch-site') === 'cross-site';
+	return {
+		path: '/',
+		httpOnly: true,
+		sameSite: (secure ? 'none' : 'lax') as 'none' | 'lax',
+		secure,
+		...(partitioned ? { partitioned: true } : {}),
+		maxAge: 60 * 60
+	};
+}
+
+export function previewCookieClearAttrs(url: URL) {
+	const secure = url.protocol === 'https:' || lokalHttp(url);
+	return {
+		path: '/',
+		httpOnly: true,
+		sameSite: (secure ? 'none' : 'lax') as 'none' | 'lax',
+		secure
+	};
+}
+

@@ -49,7 +49,7 @@ Skriving krev `SANITY_API_TOKEN`. Utkastvising krev `SANITY_VIEWER_TOKEN` med Vi
 SANITY_API_TOKEN=... node studio/scripts/seed-dummy.mjs
 ```
 
-Utan Viewer-token viser Presentation publisert lokal side. Utkast blir ikkje lesne.
+Utan Viewer-token viser Presentation publisert lokal side. Utkast blir ikkje lesne. Start sida på nytt etter at `SANITY_VIEWER_TOKEN` er lagt inn i `web/.env`.
 
 Romplanen frå juni 2022 kan liggje som utkast i Sanity. Sida viser `[TAL SENGER]` til tala er stadfesta.
 

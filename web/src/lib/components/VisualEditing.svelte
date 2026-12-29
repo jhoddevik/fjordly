@@ -5,7 +5,8 @@
 	let { enabled = false }: { enabled?: boolean } = $props();
 
 	onMount(() => {
-		if (!enabled) return;
+		const iRamme = window.self !== window.top;
+		if (!enabled && !iRamme) return;
 		let stop: (() => void) | undefined;
 		let cancelled = false;
 		void import('@sanity/visual-editing').then(({ enableVisualEditing }) => {
