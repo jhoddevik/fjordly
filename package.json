@@ -5,7 +5,8 @@
 	"scripts": {
 		"dev": "npm run dev --prefix web",
 		"dev:studio": "npm run dev --prefix studio",
-		"build": "npm run build --prefix web",
+		"postinstall": "npm ci --prefix web --include=dev",
+		"build": "npm run build --prefix web && node scripts/copy-vercel-output.mjs",
 		"build:studio": "npm run build --prefix studio",
 		"check": "npm run check --prefix web",
 		"install:all": "npm install --prefix web && npm install --prefix studio"
