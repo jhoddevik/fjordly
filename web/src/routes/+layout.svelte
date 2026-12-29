@@ -11,6 +11,7 @@
 
 <svelte:head>
 	<link rel="icon" href="/favicon.svg" />
+	<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
 	<title>Fjordly</title>
 </svelte:head>
 

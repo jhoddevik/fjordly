@@ -42,6 +42,8 @@ Første gong må `localhost:3333` og `localhost:5173` vere tillatne originar i S
 
 Studio krev innlogging i Sanity-prosjektet `ottu0bcu`. Dei som skal redigere, må inviterast dit. Vanleg lasting av `/demo` gjev 404.
 
+Sida og studioet er opne for dei som har adressa, men `robots.txt`, `noindex` og `X-Robots-Tag` bed søkjemotorar om å ikkje indeksere dei.
+
 Når Sanity ikkje har sider enno, viser sida dømeinnhald som er merkt som døme.
 
 ## Sanity

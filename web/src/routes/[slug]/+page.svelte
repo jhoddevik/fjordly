@@ -9,9 +9,6 @@
 
 <svelte:head>
 	<title>{data.side.tittel}</title>
-	{#if demo}
-		<meta name="robots" content="noindex, nofollow" />
-	{/if}
 </svelte:head>
 
 {#if demo}

@@ -39,5 +39,6 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	const response = await resolve(event);
 	response.headers.set('Content-Security-Policy', `frame-ancestors 'self' ${studioOrigins()}`);
+	response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
 	return response;
 };

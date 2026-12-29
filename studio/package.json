@@ -6,7 +6,7 @@
 	"scripts": {
 		"dev": "sanity dev",
 		"start": "sanity start",
-		"build": "sanity build",
+		"build": "sanity build && cp static/robots.txt dist/robots.txt",
 		"deploy": "sanity deploy"
 	},
 	"dependencies": {
