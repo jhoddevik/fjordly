@@ -53,8 +53,11 @@ function dagManad(fra: string, til: string): { dag: string; manad: string; frams
 	};
 }
 
-export async function loadSiteSettings(preview = false): Promise<{ settings: SiteSettings; example: boolean }> {
-	const client = getSanityClient(preview);
+export async function loadSiteSettings(
+	preview = false,
+	stega = preview
+): Promise<{ settings: SiteSettings; example: boolean }> {
+	const client = getSanityClient(preview, stega);
 	if (!client) return { settings: dummySettings, example: true };
 	try {
 		const data = await client.fetch<
@@ -85,8 +88,11 @@ export async function loadSiteSettings(preview = false): Promise<{ settings: Sit
 	}
 }
 
-export async function loadNavigasjon(preview = false): Promise<{ navigasjon: Navigasjon; example: boolean }> {
-	const client = getSanityClient(preview);
+export async function loadNavigasjon(
+	preview = false,
+	stega = preview
+): Promise<{ navigasjon: Navigasjon; example: boolean }> {
+	const client = getSanityClient(preview, stega);
 	if (!client) return { navigasjon: dummyNavigasjon, example: true };
 	try {
 		const data = await client.fetch<Navigasjon | null>(
@@ -110,9 +116,13 @@ export async function loadNavigasjon(preview = false): Promise<{ navigasjon: Nav
 	}
 }
 
-export async function loadSide(slug: string, preview = false): Promise<{ side: Side | null; example: boolean }> {
+export async function loadSide(
+	slug: string,
+	preview = false,
+	stega = preview
+): Promise<{ side: Side | null; example: boolean }> {
 	const fallback = dummySide(slug);
-	const client = getSanityClient(preview);
+	const client = getSanityClient(preview, stega);
 	if (!client) return { side: fallback, example: true };
 	try {
 		const data = await client.fetch<Side | null>(SIDE_QUERY, { slug });
@@ -123,8 +133,11 @@ export async function loadSide(slug: string, preview = false): Promise<{ side: S
 	}
 }
 
-export async function loadLeirar(preview = false): Promise<{ items: Leir[]; example: boolean }> {
-	const client = getSanityClient(preview);
+export async function loadLeirar(
+	preview = false,
+	stega = preview
+): Promise<{ items: Leir[]; example: boolean }> {
+	const client = getSanityClient(preview, stega);
 	if (!client) return { items: dummyLeirar, example: true };
 	try {
 		const rows = await client.fetch<
@@ -175,8 +188,11 @@ export async function loadLeirar(preview = false): Promise<{ items: Leir[]; exam
 	}
 }
 
-export async function loadHytter(preview = false): Promise<{ items: Hytte[]; example: boolean }> {
-	const client = getSanityClient(preview);
+export async function loadHytter(
+	preview = false,
+	stega = preview
+): Promise<{ items: Hytte[]; example: boolean }> {
+	const client = getSanityClient(preview, stega);
 	if (!client) return { items: dummyHytter, example: true };
 	try {
 		const rows = await client.fetch<Array<{ _id: string; namn?: string; tekst?: string; senger?: string }>>(
@@ -197,8 +213,11 @@ export async function loadHytter(preview = false): Promise<{ items: Hytte[]; exa
 	}
 }
 
-export async function loadOpptatt(preview = false): Promise<{ items: OpptattPeriode[]; example: boolean }> {
-	const client = getSanityClient(preview);
+export async function loadOpptatt(
+	preview = false,
+	stega = preview
+): Promise<{ items: OpptattPeriode[]; example: boolean }> {
+	const client = getSanityClient(preview, stega);
 	if (!client) return { items: opptattePeriodar, example: true };
 	try {
 		const rows = await client.fetch<Array<{ fra?: string; til?: string; gjeld?: OpptattOmfang; merknad?: string }>>(
@@ -221,8 +240,11 @@ export async function loadOpptatt(preview = false): Promise<{ items: OpptattPeri
 	}
 }
 
-export async function loadPrisar(preview = false): Promise<{ items: Prislinje[]; example: boolean }> {
-	const client = getSanityClient(preview);
+export async function loadPrisar(
+	preview = false,
+	stega = preview
+): Promise<{ items: Prislinje[]; example: boolean }> {
+	const client = getSanityClient(preview, stega);
 	if (!client) return { items: dummyPrisar, example: true };
 	try {
 		const data = await client.fetch<{ hus?: number | null; seng?: number | null; mat?: number | null; vask?: number | null }>(
@@ -239,14 +261,14 @@ export async function loadPrisar(preview = false): Promise<{ items: Prislinje[];
 	}
 }
 
-export async function loadSideramme(preview = false) {
+export async function loadSideramme(preview = false, stega = preview) {
 	const [settings, navigasjon, leirar, hytter, opptatt, prisar] = await Promise.all([
-		loadSiteSettings(preview),
-		loadNavigasjon(preview),
-		loadLeirar(preview),
-		loadHytter(preview),
-		loadOpptatt(preview),
-		loadPrisar(preview)
+		loadSiteSettings(preview, stega),
+		loadNavigasjon(preview, stega),
+		loadLeirar(preview, stega),
+		loadHytter(preview, stega),
+		loadOpptatt(preview, stega),
+		loadPrisar(preview, stega)
 	]);
 	return {
 		settings: settings.settings,
