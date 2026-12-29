@@ -12,7 +12,8 @@
 	</p>
 {:else if preview}
 	<p class="dummy">Førehandsvising av utkast. Endringar synest her før publisering.</p>
-{:else if show}
+{/if}
+{#if show}
 	<p class="dummy">
 		Dømeinnhald. Tekst, datoar, prisar og sengetal er ikkje stadfesta. Bileta er skjermbilete til utvikling.
 		Logoen må godkjennast av Normisjon. Kalenderen viser ikkje alle bookingar.

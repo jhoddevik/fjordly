@@ -47,7 +47,7 @@
 	{:else if typeAv(seksjon) === 'seksjonMatval'}
 		<Matval {seksjon} />
 	{:else if typeAv(seksjon) === 'seksjonVite'}
-		<Vite {seksjon} />
+		<Vite {seksjon} settings={data.settings} />
 	{:else if typeAv(seksjon) === 'seksjonSelskapTopp'}
 		<SelskapTopp {seksjon} />
 	{:else if typeAv(seksjon) === 'seksjonTodelt'}

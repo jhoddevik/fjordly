@@ -3,6 +3,7 @@
  * Requires SANITY_API_TOKEN with write access. Do not commit the token.
  *
  *   SANITY_API_TOKEN=... node studio/scripts/seed-dummy.mjs
+ *   SANITY_API_TOKEN=... node studio/scripts/seed-dummy.mjs --force
  *
  * Romplanen frå juni 2022 blir skriven som utkast (drafts.romplan).
  * Sengetal blir ikkje publiserte. Sida viser [TAL SENGER].
@@ -27,6 +28,8 @@ const client = createClient({projectId, dataset, apiVersion: '2024-01-01', token
 const bilete = (sti, alt) => ({_type: 'biletRef', sti, alt})
 const knapp = (tekst, href, stil = 'knapp') => ({_type: 'lenkje', tekst, href, stil})
 const key = (prefix, i) => `${prefix}-${i}`
+const knappar = (...items) => items.map((item, i) => ({...item, _key: key('knapp', i)}))
+const force = process.argv.includes('--force')
 
 const docs = [
   {
@@ -150,7 +153,7 @@ const docs = [
         variant: 'framside',
         tittel: 'Ein himmelsk leirstad i Nordfjord',
         ingress: 'Kom på leir, lei hytter til gruppa di, eller samle familien til dei store dagane.',
-        knappar: [knapp('Send førespurnad', '/forespurnad'), knapp('Sjå leirane', '/leirar', 'beige')],
+        knappar: knappar(knapp('Send førespurnad', '/forespurnad'), knapp('Sjå leirane', '/leirar', 'beige')),
         bilete: bilete('/bilete/fly.jpg', 'Fjordly sett frå lufta, med hovudhuset, hyttene og Nordfjorden bak'),
       },
       {
@@ -169,7 +172,7 @@ const docs = [
           {
             _key: 'overnatting',
             tittel: 'Overnatte med gruppa',
-            tekst: 'Sju hytter med om lag 100 sengeplassar. Lag maten sjølve, eller la kjøkenet vårt gjere det.',
+            tekst: 'Sju hytter. Sengetalet er [TAL SENGER]. Lag maten sjølve, eller la kjøkenet vårt gjere det.',
             lenkje: knapp('Sjå hyttene', '/overnatting', 'lenkje'),
             bilete: bilete('/bilete/hytter.jpg', 'Dei grå hyttene på Fjordly med plenen framfor'),
             hjorne: 'rett',
@@ -206,10 +209,10 @@ const docs = [
         farge: 'oransje',
         tittel: 'Bygd av folket i fjorden',
         tekst: 'Frivillige lagar mat, vaskar, snekrar, ber og leier leir. Bli med nokre timar i året, eller gje ei gåve på Vipps 506518.',
-        knappar: [
+        knappar: knappar(
           knapp('Bli frivillig', 'mailto:fjordly@normisjon.no'),
           knapp('Gje ei gåve', 'https://normisjon.profundo.no/gi_normisjonsof', 'beige'),
-        ],
+        ),
         symbol: 'hjarte',
       },
     ],
@@ -240,10 +243,10 @@ const docs = [
         farge: 'oransje',
         tittel: 'Få SMS når påmeldinga opnar',
         tekst: 'Vel om du vil ha varsel om leirar for barn og unge, eller om Fjordlydagar, basar og anna som skjer.',
-        knappar: [
+        knappar: knappar(
           knapp('Varsel om leir', 'https://pameldinger.no/e/ucugfy'),
           knapp('Varsel om andre arrangement', 'https://pameldinger.no/e/nnoirs', 'beige'),
-        ],
+        ),
         symbol: 'folk',
       },
       {
@@ -265,9 +268,9 @@ const docs = [
         _key: 'hero',
         _type: 'seksjonHero',
         variant: 'overnatting',
-        tittel: 'Sju hytter og hundre senger',
+        tittel: 'Sju hytter og [TAL SENGER]',
         ingress: 'For leirar, kyrkjelydshelger, skuleturar og slektstreff. Lei ei hytte eller heile holmen.',
-        knappar: [knapp('Sjå ledige datoar', '/ledige-datoar')],
+        knappar: knappar(knapp('Sjå ledige datoar', '/ledige-datoar')),
         bilete: bilete('/bilete/hytter.jpg', 'Hyttene på Fjordly under stor himmel, med plen og furutre framfor'),
       },
       {
@@ -559,8 +562,17 @@ const romplanUtkast = {
 }
 
 const tx = client.transaction()
-for (const doc of docs) tx.createOrReplace(doc)
-tx.createOrReplace(romplanUtkast)
+for (const doc of docs) {
+  if (force) tx.createOrReplace(doc)
+  else tx.createIfNotExists(doc)
+}
+if (force) tx.createOrReplace(romplanUtkast)
+else tx.createIfNotExists(romplanUtkast)
 await tx.commit()
-console.log(`Skreiv ${docs.length} publiserte dømedokument og romplan som utkast til ${projectId}/${dataset}.`)
+console.log(
+  force
+    ? `Erstatta ${docs.length} publiserte dømedokument og romplan som utkast i ${projectId}/${dataset}.`
+    : `Skreiv ${docs.length} publiserte dømedokument og romplan som utkast til ${projectId}/${dataset} når dei mangla.`,
+)
 console.log('Sengetal frå 2022 ligg berre i utkastet drafts.romplan. Sida viser [TAL SENGER].')
+if (!force) console.log('Køyr med --force berre når du vil overskrive eksisterande redaktørinnhald.')

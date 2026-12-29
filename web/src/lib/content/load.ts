@@ -59,7 +59,7 @@ export async function loadSiteSettings(preview = false): Promise<{ settings: Sit
 		const data = await client.fetch<
 			Partial<SiteSettings> & { address?: { street?: string; postalCode?: string; city?: string } }
 		>(
-			`*[_type == "siteSettings"][0]{shortName, name, address, phone, email, owner, facebookUrl, giftUrl, privacyUrl, volunteerHref, orgNr, vipps}`
+			`*[_type == "siteSettings"][0]{shortName, name, address, phone, email, owner, facebookUrl, giftUrl, privacyUrl, volunteerHref, orgNr, vipps, tilkomst, tilrettelegging, batar, bubil}`
 		);
 		if (!data?.name) return { settings: dummySettings, example: true };
 		const rein = reinStyreverdiar(data);
@@ -70,7 +70,9 @@ export async function loadSiteSettings(preview = false): Promise<{ settings: Sit
 				...rein,
 				street: rein.address?.street || dummySettings.street,
 				postalCode: rein.address?.postalCode || dummySettings.postalCode,
-				city: rein.address?.city || dummySettings.city
+				city: rein.address?.city || dummySettings.city,
+				phone: rein.phone || dummySettings.phone,
+				email: rein.email || dummySettings.email
 			}
 		};
 	} catch {
@@ -87,11 +89,12 @@ export async function loadNavigasjon(preview = false): Promise<{ navigasjon: Nav
 		);
 		if (!data?.hovudmeny?.length) return { navigasjon: dummyNavigasjon, example: true };
 		const rein = reinStyreverdiar(data);
+		const footerFallback = !rein.botnlenkjer?.length;
 		return {
-			example: false,
+			example: footerFallback,
 			navigasjon: {
 				hovudmeny: rein.hovudmeny,
-				botnlenkjer: rein.botnlenkjer?.length ? rein.botnlenkjer : dummyNavigasjon.botnlenkjer
+				botnlenkjer: footerFallback ? dummyNavigasjon.botnlenkjer : rein.botnlenkjer
 			}
 		};
 	} catch {

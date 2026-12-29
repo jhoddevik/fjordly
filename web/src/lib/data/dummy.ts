@@ -14,7 +14,11 @@ export const dummySettings: SiteSettings = {
 	privacyUrl: 'https://www.normisjon.no/personvern/',
 	volunteerHref: 'mailto:fjordly@normisjon.no',
 	orgNr: '929 735 587',
-	vipps: '506518'
+	vipps: '506518',
+	tilkomst: 'Fjordly ligg på ein holme med bilveg til fastlandet. Det er god parkering ved hovudhuset og ved innkøyrsla.',
+	tilrettelegging: 'Anlegget er godt tilrettelagt for gjester med funksjonsnedsetjing.',
+	batar: 'Kajakkar, kanoar, joller og steadybåtar ligg klare, med redningsvestar til alle.',
+	bubil: 'Vi har ikkje bubilparkering. Fjordsight camping ligg ti minutt unna.'
 };
 
 export const dummyLeirar: Leir[] = [

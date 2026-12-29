@@ -37,8 +37,8 @@
 	let sender = $state(false);
 
 	const talPersonar = $derived(Number.parseInt(tal, 10) || 0);
-	const telefonLenkje = $derived(stegaClean(settings.phone).replace(/\s/g, ''));
-	const epostLenkje = $derived(stegaClean(settings.email));
+	const telefonLenkje = $derived(stegaClean(settings.phone || '').replace(/\s/g, ''));
+	const epostLenkje = $derived(stegaClean(settings.email || ''));
 
 	const rom = $derived.by(() => {
 		let tekst = 'Skriv kor mange de blir, så ser du kva rom som passar.';
@@ -46,7 +46,7 @@
 		else if (talPersonar > 80) tekst = 'Med skyvedørene opne har vi plass til om lag 250 ved borda.';
 		else if (talPersonar > 25) tekst = 'Matsalen har plass til om lag 80 og passar godt for dykk.';
 		else if (talPersonar > 0) tekst = 'Peisestova har sofaplass til 25 og passar godt for dykk.';
-		if (natt === 'Ja' && talPersonar > 100) tekst += ' Vi har om lag 100 sengeplassar.';
+		if (natt === 'Ja' && talPersonar > 100) tekst += ' Sengetalet er [TAL SENGER].';
 		return tekst;
 	});
 
@@ -183,8 +183,12 @@
 				</div>
 				<div class="kontaktblokk">
 					<p>Vil du heller snakke med nokon?</p>
-					<a class="kontaktblokk__telefon" href="tel:+47{telefonLenkje}">{settings.phone}</a>
-					<a href="mailto:{epostLenkje}">{settings.email}</a>
+					{#if settings.phone}
+						<a class="kontaktblokk__telefon" href="tel:+47{telefonLenkje}">{settings.phone}</a>
+					{/if}
+					{#if settings.email}
+						<a href="mailto:{epostLenkje}">{settings.email}</a>
+					{/if}
 				</div>
 			</aside>
 		</div>

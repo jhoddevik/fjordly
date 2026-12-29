@@ -4,9 +4,9 @@
 
 	let { settings, lenkjer }: { settings: SiteSettings; lenkjer: NavLenkje[] } = $props();
 
-	const telefon = $derived(stegaClean(settings.phone).replace(/\s/g, ''));
-	const epost = $derived(stegaClean(settings.email));
-	const facebook = $derived(stegaClean(settings.facebookUrl));
+	const telefon = $derived(stegaClean(settings.phone || '').replace(/\s/g, ''));
+	const epost = $derived(stegaClean(settings.email || ''));
+	const facebook = $derived(stegaClean(settings.facebookUrl || ''));
 </script>
 
 <footer class="botn f-mork">
@@ -23,9 +23,9 @@
 				<span>{settings.street}<br />{settings.postalCode} {settings.city}</span>
 			</div>
 			<div class="botn__kolonne">
-				<a href="tel:+47{telefon}">{settings.phone}</a>
-				<a href="mailto:{epost}">{settings.email}</a>
-				<a href={facebook}>Facebook</a>
+				{#if settings.phone}<a href="tel:+47{telefon}">{settings.phone}</a>{/if}
+				{#if settings.email}<a href="mailto:{epost}">{settings.email}</a>{/if}
+				{#if settings.facebookUrl}<a href={facebook}>Facebook</a>{/if}
 			</div>
 			<div class="botn__kolonne">
 				{#each lenkjer as lenkje}

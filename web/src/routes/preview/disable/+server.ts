@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
+import { PREVIEW_COOKIE, tryggSti } from '#lib/sanity/preview';
 
 export async function GET({ url, cookies }) {
-	cookies.delete('fjordly-preview', { path: '/' });
-	redirect(307, url.searchParams.get('redirect') || '/');
+	cookies.delete(PREVIEW_COOKIE, { path: '/' });
+	redirect(307, tryggSti(url.searchParams.get('redirect')));
 }

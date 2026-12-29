@@ -15,6 +15,10 @@ export type SiteSettings = {
 	volunteerHref: string;
 	orgNr?: string;
 	vipps?: string;
+	tilkomst?: string;
+	tilrettelegging?: string;
+	batar?: string;
+	bubil?: string;
 };
 
 export type NavLenkje = {

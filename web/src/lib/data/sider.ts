@@ -35,7 +35,7 @@ export const dummySider: Record<string, Side> = {
 					},
 					{
 						tittel: 'Overnatte med gruppa',
-						tekst: 'Sju hytter med om lag 100 sengeplassar. Lag maten sjølve, eller la kjøkenet vårt gjere det.',
+						tekst: 'Sju hytter. Sengetalet er [TAL SENGER]. Lag maten sjølve, eller la kjøkenet vårt gjere det.',
 						lenkje: knapp('Sjå hyttene', '/overnatting', 'lenkje'),
 						bilete: bilete('/bilete/hytter.jpg', 'Dei grå hyttene på Fjordly med plenen framfor'),
 						hjorne: 'rett'
@@ -126,7 +126,7 @@ export const dummySider: Record<string, Side> = {
 				_key: 'hero',
 				_type: 'seksjonHero',
 				variant: 'overnatting',
-				tittel: 'Sju hytter og hundre senger',
+				tittel: 'Sju hytter og [TAL SENGER]',
 				ingress: 'For leirar, kyrkjelydshelger, skuleturar og slektstreff. Lei ei hytte eller heile holmen.',
 				knappar: [knapp('Sjå ledige datoar', '/ledige-datoar')],
 				bilete: bilete('/bilete/hytter.jpg', 'Hyttene på Fjordly under stor himmel, med plen og furutre framfor')
@@ -169,18 +169,22 @@ export const dummySider: Record<string, Side> = {
 				tittel: 'Godt å vite',
 				rader: [
 					{
+						_key: 'tilkomst',
 						tittel: 'Tilkomst',
 						tekst: 'Fjordly ligg på ein holme med bilveg til fastlandet. Det er god parkering ved hovudhuset og ved innkøyrsla.'
 					},
 					{
+						_key: 'tilrettelegging',
 						tittel: 'Tilrettelegging',
 						tekst: 'Anlegget er godt tilrettelagt for gjester med funksjonsnedsetjing.'
 					},
 					{
+						_key: 'batar',
 						tittel: 'Båtar',
 						tekst: 'Kajakkar, kanoar, joller og steadybåtar ligg klare, med redningsvestar til alle.'
 					},
 					{
+						_key: 'bubil',
 						tittel: 'Bubil',
 						tekst: 'Vi har ikkje bubilparkering. Fjordsight camping ligg ti minutt unna.'
 					}
@@ -300,5 +304,5 @@ export const dummySider: Record<string, Side> = {
 };
 
 export function dummySide(slug: string): Side | null {
-	return dummySider[slug] || null;
+	return Object.hasOwn(dummySider, slug) ? dummySider[slug] : null;
 }
