@@ -21,10 +21,19 @@ export default defineType({
       },
       validation: (Rule) => Rule.required(),
     }),
-    defineField({name: 'startDate', title: 'Frå', type: 'date', validation: (Rule) => Rule.required()}),
-    defineField({name: 'endDate', title: 'Til', type: 'date'}),
-    defineField({name: 'datoTekst', title: 'Dato på lista', type: 'string', description: 'Til dømes 5.–7. eller Torsdag.'}),
-    defineField({name: 'manadTekst', title: 'Månad på lista', type: 'string'}),
+    defineField({
+      name: 'startDate',
+      title: 'Frå',
+      type: 'date',
+      description: 'Vel startdato. Sida viser datoen på nynorsk, til dømes 12. og juni 2026.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'endDate',
+      title: 'Til',
+      type: 'date',
+      description: 'Vel sluttdato. Tomt felt tyder same dag som Frå.',
+    }),
     defineField({name: 'kven', title: 'Alderstekst', type: 'string'}),
     defineField({
       name: 'externalRegistrationUrl',
