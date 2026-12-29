@@ -13,9 +13,10 @@ async function setPreviewCookie(cookies: Cookies) {
 }
 
 export async function GET({ url, cookies }) {
-	const pathname = tryggSti(url.searchParams.get('sanity-preview-pathname'));
+	const pathname = tryggSti(url.searchParams.get('sanity-preview-pathname'), url.origin);
 	const token = viewerToken();
 	const client = getSanityClient(false);
+	const secret = url.searchParams.get('sanity-preview-secret');
 
 	if (token && client) {
 		const { isValid, redirectTo } = await validatePreviewUrl(
@@ -26,10 +27,14 @@ export async function GET({ url, cookies }) {
 			redirect(307, pathname);
 		}
 		await setPreviewCookie(cookies);
-		redirect(307, tryggSti(redirectTo, pathname));
+		redirect(307, tryggSti(redirectTo, url.origin, pathname));
 	}
 
-	// Utan Viewer-token kan utkast ikkje lesast. Presentation skal likevel kunne vise publisert lokal side.
-	await setPreviewCookie(cookies);
+	// Utan Viewer-token kan utkast ikkje lesast. Eit ugyldig eller ukontrollert secret skal ikkje setje cookie.
+	if (secret) {
+		redirect(307, pathname);
+	}
+
+	// Presentation utan token: vis publisert lokal side, utan å late som utkast er autoriserte.
 	redirect(307, pathname);
 }

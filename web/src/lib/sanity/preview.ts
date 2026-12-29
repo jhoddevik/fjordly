@@ -1,4 +1,7 @@
 import { viewerToken } from './client';
+import { tryggSti as sjekkSti } from '../../../../shared/trygg-sti.mjs';
+
+export { sjekkSti as tryggSti };
 
 export const PREVIEW_COOKIE = 'fjordly-preview';
 
@@ -33,21 +36,3 @@ export async function previewCookieValid(value: string | undefined): Promise<boo
 	return same(value, await previewCookieValue());
 }
 
-export function tryggSti(value: string | null | undefined, fallback = '/'): string {
-	if (!value) return fallback;
-	let path = value;
-	if (/^https?:\/\//i.test(value)) {
-		try {
-			const url = new URL(value);
-			const local = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
-			if (!local || (url.port && url.port !== '5173')) return fallback;
-			path = `${url.pathname}${url.search}`;
-		} catch {
-			return fallback;
-		}
-	}
-	if (!path.startsWith('/') || path.startsWith('//') || path.includes('\\') || path.includes('://')) {
-		return fallback;
-	}
-	return path;
-}
