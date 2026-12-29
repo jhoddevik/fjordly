@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Plasshaldar: hytter">
+  <rect width="1200" height="800" fill="#f2e2d4"/>
+  <rect y="520" width="1200" height="280" fill="#254f38"/>
+  <polygon points="180,520 340,340 500,520" fill="#ba4b1d"/>
+  <rect x="230" y="520" width="220" height="140" fill="#6c2422"/>
+  <polygon points="560,520 760,300 960,520" fill="#f1662c"/>
+  <rect x="620" y="520" width="280" height="160" fill="#6c2422"/>
+  <rect x="300" y="560" width="50" height="70" fill="#f2e2d4"/>
+  <rect x="730" y="560" width="60" height="80" fill="#f2e2d4"/>
+</svg>

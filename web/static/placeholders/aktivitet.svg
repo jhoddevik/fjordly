@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Plasshaldar: uteområde">
+  <rect width="1200" height="800" fill="#f2e2d4"/>
+  <ellipse cx="600" cy="560" rx="420" ry="120" fill="#dbf177"/>
+  <rect x="180" y="250" width="18" height="280" fill="#6c2422"/>
+  <rect x="1000" y="250" width="18" height="280" fill="#6c2422"/>
+  <path d="M198 270 H1000" stroke="#ba4b1d" stroke-width="8"/>
+  <circle cx="420" cy="500" r="36" fill="#f1662c"/>
+  <circle cx="760" cy="510" r="28" fill="#15337c"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Plasshaldar: måltid">
+  <rect width="1200" height="800" fill="#f2e2d4"/>
+  <rect x="180" y="280" width="840" height="280" rx="24" fill="#6c2422"/>
+  <circle cx="420" cy="420" r="70" fill="#f2e2d4"/>
+  <circle cx="600" cy="420" r="70" fill="#f1662c"/>
+  <circle cx="780" cy="420" r="70" fill="#f2e2d4"/>
+</svg>

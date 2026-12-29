@@ -1,0 +1,21 @@
+node_modules
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Web
+web/.svelte-kit
+web/build
+web/.vercel
+web/.output
+
+# Studio
+studio/dist
+studio/.sanity
+
+# Logs
+npm-debug.log*

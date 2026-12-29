@@ -1,0 +1,43 @@
+import {defineField, defineType} from 'sanity'
+
+export default defineType({
+  name: 'arrangement',
+  title: 'Leir og arrangement',
+  type: 'document',
+  fields: [
+    defineField({name: 'title', title: 'Namn', type: 'string', validation: (Rule) => Rule.required()}),
+    defineField({
+      name: 'gruppe',
+      title: 'Kven',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Barn', value: 'barn'},
+          {title: 'Ungdom', value: 'ungdom'},
+          {title: 'Vaksen', value: 'vaksen'},
+        ],
+        layout: 'radio',
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({name: 'startDate', title: 'Frå', type: 'date', validation: (Rule) => Rule.required()}),
+    defineField({name: 'endDate', title: 'Til', type: 'date'}),
+    defineField({name: 'datoTekst', title: 'Dato på lista', type: 'string', description: 'Til dømes 5.–7. eller Torsdag.'}),
+    defineField({name: 'manadTekst', title: 'Månad på lista', type: 'string'}),
+    defineField({name: 'kven', title: 'Alderstekst', type: 'string'}),
+    defineField({
+      name: 'externalRegistrationUrl',
+      title: 'Lenkje til pameldinger.no',
+      type: 'url',
+      description: 'Påmelding skjer hos Acta. Fjordly tek ikkje imot påmelding eller betaling.',
+    }),
+    defineField({name: 'knapp', title: 'Knappetekst', type: 'string', initialValue: 'Meld på'}),
+    defineField({name: 'visPaFramsida', title: 'Vis på framsida', type: 'boolean', initialValue: true}),
+  ],
+  preview: {
+    select: {title: 'title', gruppe: 'gruppe', startDate: 'startDate'},
+    prepare({title, gruppe, startDate}) {
+      return {title, subtitle: [gruppe, startDate].filter(Boolean).join(' · ')}
+    },
+  },
+})

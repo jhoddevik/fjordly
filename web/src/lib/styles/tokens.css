@@ -1,0 +1,29 @@
+/* Fargar og skrift frå designmanualen til Normisjon, slik dei er brukte i designet. */
+:root {
+  --burgunder: #6c2422;
+  --beige: #f2e2d4;
+  --oransje: #f1662c;
+  --rosa: #f3b6fb;
+  --brun: #ba4b1d;
+  --lyseblaa: #a9b6f3;
+  --lime: #dbf177;
+  --kvit: #ffffff;
+
+  --skrift-overskrift: Platypi, Georgia, serif;
+  --skrift-tekst: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
+
+  --hjorne-knapp: 0 0 22px 0;
+  --hjorne-stort: clamp(90px, 14vw, 220px);
+  --breidde: 1280px;
+}
+
+/* Flater */
+:root {
+  --botn: var(--beige);
+  --tekst: var(--burgunder);
+  --hero: var(--oransje);
+  --leirar: var(--burgunder);
+  --frivillig: var(--oransje);
+  --footer: var(--burgunder);
+  --footer-tekst: var(--beige);
+}
