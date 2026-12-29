@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { stegaClean } from '@sanity/client/stega';
 	import type { Seksjon } from '#lib/content/types';
 
 	type Rad = { namn?: string; tal?: string; stolpe?: string };
@@ -16,7 +17,7 @@
 			{#each rader as rad}
 				<div class="kapasitet__rad">
 					<div class="kapasitet__namn"><span>{rad.namn}</span><span class="f-h3">{rad.tal}</span></div>
-					<div class="f-stolpe"><span style="width: {rad.stolpe || 0}%"></span></div>
+					<div class="f-stolpe"><span style="width: {stegaClean(String(rad.stolpe || 0))}%"></span></div>
 				</div>
 			{/each}
 		</div>

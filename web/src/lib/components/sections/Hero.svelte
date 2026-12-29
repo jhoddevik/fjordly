@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { stegaClean } from '@sanity/client/stega';
 	import Lenkje from '#lib/components/Lenkje.svelte';
 	import { bileteAlt, bileteSrc, type BiletRef } from '#lib/sanity/bilete';
 	import type { Lenkje as LenkjeType, Seksjon } from '#lib/content/types';
 
 	let { seksjon }: { seksjon: Seksjon } = $props();
 
-	const variant = $derived(String(seksjon.variant || 'framside'));
+	const variant = $derived(stegaClean(String(seksjon.variant || 'framside')));
 	const tittel = $derived(String(seksjon.tittel || ''));
 	const ingress = $derived(String(seksjon.ingress || ''));
 	const knappar = $derived((seksjon.knappar as LenkjeType[]) || []);

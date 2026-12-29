@@ -3,7 +3,7 @@
 	import type { Leir, Lenkje as LenkjeType, Seksjon } from '#lib/content/types';
 
 	let { seksjon, leirar }: { seksjon: Seksjon; leirar: Leir[] } = $props();
-	const synlege = $derived(leirar.filter((leir) => leir.framme));
+	const synlege = $derived(leirar.filter((leir) => Boolean(leir.framme)));
 </script>
 
 <section class="neste f-mork">

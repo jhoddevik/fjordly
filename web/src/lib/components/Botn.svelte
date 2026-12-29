@@ -1,9 +1,12 @@
 <script lang="ts">
+	import { stegaClean } from '@sanity/client/stega';
 	import type { NavLenkje, SiteSettings } from '#lib/content/types';
 
 	let { settings, lenkjer }: { settings: SiteSettings; lenkjer: NavLenkje[] } = $props();
 
-	const telefon = $derived(settings.phone.replace(/\s/g, ''));
+	const telefon = $derived(stegaClean(settings.phone).replace(/\s/g, ''));
+	const epost = $derived(stegaClean(settings.email));
+	const facebook = $derived(stegaClean(settings.facebookUrl));
 </script>
 
 <footer class="botn f-mork">
@@ -21,12 +24,12 @@
 			</div>
 			<div class="botn__kolonne">
 				<a href="tel:+47{telefon}">{settings.phone}</a>
-				<a href="mailto:{settings.email}">{settings.email}</a>
-				<a href={settings.facebookUrl}>Facebook</a>
+				<a href="mailto:{epost}">{settings.email}</a>
+				<a href={facebook}>Facebook</a>
 			</div>
 			<div class="botn__kolonne">
 				{#each lenkjer as lenkje}
-					<a href={lenkje.href}>{lenkje.tekst}</a>
+					<a href={stegaClean(lenkje.href)}>{lenkje.tekst}</a>
 				{/each}
 			</div>
 		</div>

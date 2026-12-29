@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { refreshAll } from '$app/navigation';
 	import { onMount } from 'svelte';
 
 	let { enabled = false }: { enabled?: boolean } = $props();
@@ -6,9 +7,18 @@
 	onMount(() => {
 		if (!enabled) return;
 		let stop: (() => void) | undefined;
+		let cancelled = false;
 		void import('@sanity/visual-editing').then(({ enableVisualEditing }) => {
-			stop = enableVisualEditing();
+			if (cancelled) return;
+			stop = enableVisualEditing({
+				refresh: async () => {
+					await refreshAll();
+				}
+			});
 		});
-		return () => stop?.();
+		return () => {
+			cancelled = true;
+			stop?.();
+		};
 	});
 </script>

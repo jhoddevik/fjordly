@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { stegaClean } from '@sanity/client/stega';
 	import Lenkje from '#lib/components/Lenkje.svelte';
 	import type { Lenkje as LenkjeType, Seksjon } from '#lib/content/types';
 
 	let { seksjon }: { seksjon: Seksjon } = $props();
-	const farge = $derived(String(seksjon.farge || 'oransje'));
+	const farge = $derived(stegaClean(String(seksjon.farge || 'oransje')));
 	const knappar = $derived((seksjon.knappar as LenkjeType[]) || []);
-	const symbol = $derived(String(seksjon.symbol || 'hjarte'));
+	const symbol = $derived(stegaClean(String(seksjon.symbol || 'hjarte')));
 	const symbolSrc = $derived(symbol === 'folk' ? '/bilete/folk-bu.png' : '/bilete/hjarte-bu.png');
 </script>
 

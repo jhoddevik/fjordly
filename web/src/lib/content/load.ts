@@ -1,4 +1,5 @@
 import { getSanityClient } from '#lib/sanity/client';
+import { reinStyreverdiar } from '#lib/sanity/stega';
 import { dummyHytter, dummyLeirar, dummySettings } from '#lib/data/dummy';
 import { dummyNavigasjon } from '#lib/data/navigasjon';
 import { dummySide } from '#lib/data/sider';
@@ -61,14 +62,15 @@ export async function loadSiteSettings(preview = false): Promise<{ settings: Sit
 			`*[_type == "siteSettings"][0]{shortName, name, address, phone, email, owner, facebookUrl, giftUrl, privacyUrl, volunteerHref, orgNr, vipps}`
 		);
 		if (!data?.name) return { settings: dummySettings, example: true };
+		const rein = reinStyreverdiar(data);
 		return {
 			example: false,
 			settings: {
 				...dummySettings,
-				...data,
-				street: data.address?.street || dummySettings.street,
-				postalCode: data.address?.postalCode || dummySettings.postalCode,
-				city: data.address?.city || dummySettings.city
+				...rein,
+				street: rein.address?.street || dummySettings.street,
+				postalCode: rein.address?.postalCode || dummySettings.postalCode,
+				city: rein.address?.city || dummySettings.city
 			}
 		};
 	} catch {
@@ -84,11 +86,12 @@ export async function loadNavigasjon(preview = false): Promise<{ navigasjon: Nav
 			`*[_type == "navigasjon"][0]{hovudmeny[]{tekst, href, knapp}, botnlenkjer[]{tekst, href, knapp}}`
 		);
 		if (!data?.hovudmeny?.length) return { navigasjon: dummyNavigasjon, example: true };
+		const rein = reinStyreverdiar(data);
 		return {
 			example: false,
 			navigasjon: {
-				hovudmeny: data.hovudmeny,
-				botnlenkjer: data.botnlenkjer?.length ? data.botnlenkjer : dummyNavigasjon.botnlenkjer
+				hovudmeny: rein.hovudmeny,
+				botnlenkjer: rein.botnlenkjer?.length ? rein.botnlenkjer : dummyNavigasjon.botnlenkjer
 			}
 		};
 	} catch {
@@ -103,7 +106,7 @@ export async function loadSide(slug: string, preview = false): Promise<{ side: S
 	try {
 		const data = await client.fetch<Side | null>(SIDE_QUERY, { slug });
 		if (!data?.seksjoner?.length) return { side: fallback, example: Boolean(fallback) };
-		return { side: data, example: false };
+		return { side: reinStyreverdiar(data), example: false };
 	} catch {
 		return { side: fallback, example: true };
 	}
@@ -135,7 +138,7 @@ export async function loadLeirar(preview = false): Promise<{ items: Leir[]; exam
 		if (!rows?.length) return { items: dummyLeirar, example: true };
 		return {
 			example: false,
-			items: rows.map((row) => {
+			items: reinStyreverdiar(rows).map((row) => {
 				const fra = (row.startDate || '').slice(0, 10);
 				const til = (row.endDate || row.startDate || '').slice(0, 10);
 				const dato = dagManad(fra, til);
@@ -171,7 +174,7 @@ export async function loadHytter(preview = false): Promise<{ items: Hytte[]; exa
 		if (!rows?.length) return { items: dummyHytter, example: true };
 		return {
 			example: false,
-			items: rows.map((row) => ({
+			items: reinStyreverdiar(rows).map((row) => ({
 				id: row._id,
 				namn: row.namn || 'Hytte',
 				tekst: row.tekst || '',
@@ -193,7 +196,7 @@ export async function loadOpptatt(preview = false): Promise<{ items: OpptattPeri
 		if (!rows?.length) return { items: opptattePeriodar, example: true };
 		return {
 			example: false,
-			items: rows
+			items: reinStyreverdiar(rows)
 				.filter((row) => row.fra && row.til && row.gjeld)
 				.map((row) => ({
 					fra: row.fra as string,

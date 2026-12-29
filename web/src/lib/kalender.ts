@@ -1,3 +1,4 @@
+import { stegaClean } from '@sanity/client/stega';
 import type { Leigeval, OpptattOmfang, OpptattPeriode } from '#lib/data/opptatt';
 import { prisTekst, type Prislinje } from '#lib/data/prisar';
 
@@ -25,7 +26,9 @@ export function isoDag(ar: number, manad: number, dag: number): string {
 }
 
 function dekkjer(periode: OpptattPeriode, dag: string): boolean {
-	return dag >= periode.fra && dag <= periode.til;
+	const fra = stegaClean(periode.fra);
+	const til = stegaClean(periode.til);
+	return dag >= fra && dag <= til;
 }
 
 function overlappar(aFra: string, aTil: string, bFra: string, bTil: string): boolean {
@@ -33,10 +36,11 @@ function overlappar(aFra: string, aTil: string, bFra: string, bTil: string): boo
 }
 
 function treff(omfang: OpptattOmfang, kva: Leigeval): 'ingen' | 'delvis' | 'full' {
-	if (omfang === 'begge') return 'full';
+	const reinOmfang = stegaClean(omfang);
+	if (reinOmfang === 'begge') return 'full';
 	if (kva === 'Hus og hytter') return 'delvis';
-	if (kva === 'Hovudhuset' && omfang === 'hovudhus') return 'full';
-	if (kva === 'Hyttene' && omfang === 'hytter') return 'full';
+	if (kva === 'Hovudhuset' && reinOmfang === 'hovudhus') return 'full';
+	if (kva === 'Hyttene' && reinOmfang === 'hytter') return 'full';
 	return 'ingen';
 }
 
@@ -58,7 +62,7 @@ export function kryssarOpptatt(
 	periodar: OpptattPeriode[]
 ): boolean {
 	return periodar.some((periode) => {
-		if (!overlappar(fra, til, periode.fra, periode.til)) return false;
+		if (!overlappar(fra, til, stegaClean(periode.fra), stegaClean(periode.til))) return false;
 		return treff(periode.gjeld, kva) !== 'ingen';
 	});
 }

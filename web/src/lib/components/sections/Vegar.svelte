@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { stegaClean } from '@sanity/client/stega';
 	import Lenkje from '#lib/components/Lenkje.svelte';
 	import { bileteAlt, bileteSrc, type BiletRef } from '#lib/sanity/bilete';
 	import type { Lenkje as LenkjeType, Seksjon } from '#lib/content/types';
@@ -23,8 +24,8 @@
 				<img
 					class={[
 						'f-bilete',
-						veg.hjorne === 'rett' && 'bilete-rett',
-						veg.hjorne === 'venstre' && 'f-bilete--venstre'
+						stegaClean(veg.hjorne || '') === 'rett' && 'bilete-rett',
+						stegaClean(veg.hjorne || '') === 'venstre' && 'f-bilete--venstre'
 					]}
 					src={bileteSrc(veg.bilete)}
 					alt={bileteAlt(veg.bilete)}

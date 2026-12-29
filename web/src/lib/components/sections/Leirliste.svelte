@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { stegaClean } from '@sanity/client/stega';
 	import Leirrad from '#lib/components/Leirrad.svelte';
 	import Valgruppe from '#lib/components/Valgruppe.svelte';
 	import type { Leir, Leirgruppe, Seksjon } from '#lib/content/types';
@@ -14,7 +15,7 @@
 	};
 
 	const synlege = $derived(
-		leirar.filter((leir) => grupper[filter] === 'alle' || leir.gruppe === grupper[filter])
+		leirar.filter((leir) => grupper[filter] === 'alle' || stegaClean(leir.gruppe) === grupper[filter])
 	);
 </script>
 

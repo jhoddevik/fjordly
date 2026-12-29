@@ -19,48 +19,50 @@
 	import Vegar from '#lib/components/sections/Vegar.svelte';
 	import Vite from '#lib/components/sections/Vite.svelte';
 	import type { Side, SideData } from '#lib/content/types';
+	import { stegaClean } from '@sanity/client/stega';
 
 	let { side, data }: { side: Side; data: SideData } = $props();
+	const typeAv = (seksjon: Side['seksjoner'][number]) => stegaClean(seksjon._type);
 </script>
 
-{#each side.seksjoner as seksjon (seksjon._key || seksjon._type)}
-	{#if seksjon._type === 'seksjonHero'}
+{#each side.seksjoner as seksjon (stegaClean(seksjon._key || seksjon._type))}
+	{#if typeAv(seksjon) === 'seksjonHero'}
 		<Hero {seksjon} />
-	{:else if seksjon._type === 'seksjonVegar'}
+	{:else if typeAv(seksjon) === 'seksjonVegar'}
 		<Vegar {seksjon} />
-	{:else if seksjon._type === 'seksjonNeste'}
+	{:else if typeAv(seksjon) === 'seksjonNeste'}
 		<NesteListe {seksjon} leirar={data.leirar} />
-	{:else if seksjon._type === 'seksjonHolme'}
+	{:else if typeAv(seksjon) === 'seksjonHolme'}
 		<Holme {seksjon} />
-	{:else if seksjon._type === 'seksjonBand'}
+	{:else if typeAv(seksjon) === 'seksjonBand'}
 		<Band {seksjon} />
-	{:else if seksjon._type === 'seksjonLeirliste'}
+	{:else if typeAv(seksjon) === 'seksjonLeirliste'}
 		<Leirliste {seksjon} leirar={data.leirar} />
-	{:else if seksjon._type === 'seksjonTekstRad'}
+	{:else if typeAv(seksjon) === 'seksjonTekstRad'}
 		<TekstRad {seksjon} />
-	{:else if seksjon._type === 'seksjonHytter'}
+	{:else if typeAv(seksjon) === 'seksjonHytter'}
 		<Hytter {seksjon} hytter={data.hytter} />
-	{:else if seksjon._type === 'seksjonBilete'}
+	{:else if typeAv(seksjon) === 'seksjonBilete'}
 		<Bilete {seksjon} />
-	{:else if seksjon._type === 'seksjonMatval'}
+	{:else if typeAv(seksjon) === 'seksjonMatval'}
 		<Matval {seksjon} />
-	{:else if seksjon._type === 'seksjonVite'}
+	{:else if typeAv(seksjon) === 'seksjonVite'}
 		<Vite {seksjon} />
-	{:else if seksjon._type === 'seksjonSelskapTopp'}
+	{:else if typeAv(seksjon) === 'seksjonSelskapTopp'}
 		<SelskapTopp {seksjon} />
-	{:else if seksjon._type === 'seksjonTodelt'}
+	{:else if typeAv(seksjon) === 'seksjonTodelt'}
 		<Todelt {seksjon} />
-	{:else if seksjon._type === 'seksjonKapasitet'}
+	{:else if typeAv(seksjon) === 'seksjonKapasitet'}
 		<Kapasitet {seksjon} />
-	{:else if seksjon._type === 'seksjonMatband'}
+	{:else if typeAv(seksjon) === 'seksjonMatband'}
 		<Matband {seksjon} />
-	{:else if seksjon._type === 'seksjonSteg'}
+	{:else if typeAv(seksjon) === 'seksjonSteg'}
 		<Steg {seksjon} />
-	{:else if seksjon._type === 'seksjonKalender'}
+	{:else if typeAv(seksjon) === 'seksjonKalender'}
 		<KalenderSeksjon {seksjon} periodar={data.periodar} prisar={data.prisar} />
-	{:else if seksjon._type === 'seksjonPrisliste'}
+	{:else if typeAv(seksjon) === 'seksjonPrisliste'}
 		<Prisliste {seksjon} prisar={data.prisar} />
-	{:else if seksjon._type === 'seksjonForespurnad'}
+	{:else if typeAv(seksjon) === 'seksjonForespurnad'}
 		<ForespurnadSeksjon {seksjon} settings={data.settings} />
 	{/if}
 {/each}

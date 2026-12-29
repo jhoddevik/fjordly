@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { stegaClean } from '@sanity/client/stega';
 	import Felt from '#lib/components/Felt.svelte';
 	import Valgruppe from '#lib/components/Valgruppe.svelte';
 	import type { Seksjon, SiteSettings } from '#lib/content/types';
@@ -36,7 +37,8 @@
 	let sender = $state(false);
 
 	const talPersonar = $derived(Number.parseInt(tal, 10) || 0);
-	const telefonLenkje = $derived(settings.phone.replace(/\s/g, ''));
+	const telefonLenkje = $derived(stegaClean(settings.phone).replace(/\s/g, ''));
+	const epostLenkje = $derived(stegaClean(settings.email));
 
 	const rom = $derived.by(() => {
 		let tekst = 'Skriv kor mange de blir, så ser du kva rom som passar.';
@@ -182,7 +184,7 @@
 				<div class="kontaktblokk">
 					<p>Vil du heller snakke med nokon?</p>
 					<a class="kontaktblokk__telefon" href="tel:+47{telefonLenkje}">{settings.phone}</a>
-					<a href="mailto:{settings.email}">{settings.email}</a>
+					<a href="mailto:{epostLenkje}">{settings.email}</a>
 				</div>
 			</aside>
 		</div>
