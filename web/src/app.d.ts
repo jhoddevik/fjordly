@@ -5,6 +5,8 @@ declare global {
 		interface Locals {
 			previewEnabled: boolean;
 			previewManglarToken: boolean;
+			presentation: boolean;
+			stegaEnabled: boolean;
 		}
 	}
 }

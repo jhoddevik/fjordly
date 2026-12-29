@@ -4,6 +4,7 @@ import { tryggSti as sjekkSti } from '../../../../shared/trygg-sti.mjs';
 export { sjekkSti as tryggSti };
 
 export const PREVIEW_COOKIE = 'fjordly-preview';
+export const PRESENTATION_COOKIE = 'fjordly-presentation';
 
 function same(a: string, b: string): boolean {
 	if (a.length !== b.length) return false;

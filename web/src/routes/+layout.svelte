@@ -16,7 +16,12 @@
 
 <div class="f-side">
 	<Topp lenkjer={data.navigasjon.hovudmeny} />
-	<DummyMerke show={data.example} preview={data.previewEnabled} manglarToken={data.previewManglarToken} />
+	<DummyMerke
+		show={data.example}
+		preview={data.previewEnabled}
+		manglarToken={data.previewManglarToken}
+		presentation={data.presentation}
+	/>
 	<main>
 		{@render children()}
 	</main>

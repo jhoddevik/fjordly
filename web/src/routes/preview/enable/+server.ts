@@ -1,7 +1,13 @@
 import { redirect, type Cookies } from '@sveltejs/kit';
 import { validatePreviewUrl } from '@sanity/preview-url-secret';
 import { getSanityClient, viewerToken } from '#lib/sanity/client';
-import { PREVIEW_COOKIE, previewCookieAttrs, previewCookieValue, tryggSti } from '#lib/sanity/preview';
+import {
+	PRESENTATION_COOKIE,
+	PREVIEW_COOKIE,
+	previewCookieAttrs,
+	previewCookieValue,
+	tryggSti
+} from '#lib/sanity/preview';
 
 async function setPreviewCookie(cookies: Cookies, url: URL, request: Request) {
 	cookies.set(PREVIEW_COOKIE, await previewCookieValue(), previewCookieAttrs(url, request));
@@ -12,6 +18,7 @@ export async function GET({ url, cookies, request }) {
 	const token = viewerToken();
 	const client = getSanityClient(false);
 	let destinasjon = pathname;
+	cookies.set(PRESENTATION_COOKIE, '1', previewCookieAttrs(url, request));
 
 	if (token && client) {
 		try {
