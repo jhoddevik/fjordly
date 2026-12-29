@@ -53,7 +53,7 @@ Utan Viewer-token viser Presentation publisert lokal side. Utkast blir ikkje les
 
 Romplanen frå juni 2022 kan liggje som utkast i Sanity. Sida viser `[TAL SENGER]` til tala er stadfesta.
 
-Demosida med alle seksjonstypane ligg som utkast `drafts.side-demo` med slug `demo`. Ho er ikkje publisert og skal ikkje inn i menyen. Opne ho i Presentasjon på `/demo` når utkastvising er på. Vanleg lasting av `/demo` skal gje 404.
+Demosida med alle seksjonstypane ligg som utkast `drafts.side-demo` med slug `demo`. Ho er ikkje publisert og skal ikkje inn i menyen. Køyr seed etter at koden er henta, slik at utkastet får alle 19 seksjonane. Tomt demoside-utkast blir fylt utan `--force`. Opne ho i Studio under **Demoside (utkast)**, eller i Presentasjon på `/demo` når utkastvising er på. Vanleg lasting av `/demo` skal gje 404.
 
 ## Det som framleis er døme
 

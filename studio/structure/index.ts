@@ -17,7 +17,13 @@ export const structure: StructureResolver = (S) =>
       S.listItem()
         .title('Demoside (utkast)')
         .icon(DocumentIcon)
-        .child(S.document().schemaType('side').documentId('side-demo').title('Demoside: alle seksjonstypar')),
+        .child(
+          S.document()
+            .schemaType('side')
+            .documentId('side-demo')
+            .title('Demoside: alle seksjonstypar')
+            .initialValueTemplate('demo-side'),
+        ),
       S.listItem()
         .title('Romplan (utkast)')
         .icon(DocumentIcon)

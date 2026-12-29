@@ -23,7 +23,7 @@ const MANADER = [
 	'desember'
 ];
 
-const SIDE_QUERY = `*[_type == "side" && slug.current == $slug][0]{
+const SIDE_PROJEKSJON = `{
 	_id,
 	tittel,
 	"slug": slug.current,
@@ -36,6 +36,11 @@ const SIDE_QUERY = `*[_type == "side" && slug.current == $slug][0]{
 		lenkje
 	}
 }`;
+
+const SIDE_QUERY = `*[_type == "side" && slug.current == $slug][0]${SIDE_PROJEKSJON}`;
+
+// Demosida kan liggje som utkast utan slug dersom Studio opna eit tomt dokument.
+const DEMO_QUERY = `*[_type == "side" && (slug.current == "demo" || _id in ["side-demo", "drafts.side-demo"])] | order(count(seksjoner) desc)[0]${SIDE_PROJEKSJON}`;
 
 function dagManad(fra: string, til: string): { dag: string; manad: string; framsidedato: string; framsidemanad: string } {
 	const fraDag = Number(fra.slice(8));
@@ -127,7 +132,7 @@ export async function loadSide(
 	const client = getSanityClient(preview, stega);
 	if (!client) return { side: fallback, example: Boolean(fallback) };
 	try {
-		const data = await client.fetch<Side | null>(SIDE_QUERY, { slug });
+		const data = await client.fetch<Side | null>(slug === 'demo' ? DEMO_QUERY : SIDE_QUERY, { slug });
 		if (!data?.seksjoner?.length) return { side: fallback, example: Boolean(fallback) };
 		return { side: reinStyreverdiar(data), example: false };
 	} catch {
