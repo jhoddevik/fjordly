@@ -1,73 +1,90 @@
 <script lang="ts">
-	import CampCard from '#lib/components/CampCard.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
-	<title>Fjordly — leirstad ved Nordfjorden</title>
+	<title>Fjordly, framside</title>
 </svelte:head>
 
-<section class="relative">
-	<img src="/placeholders/fjord.svg" alt="Plasshaldar: fjord ved Fjordly" class="w-full h-[50vh] object-cover" />
-	<div class="absolute inset-0 bg-burgunder/35 flex items-end">
-		<div class="container mx-auto px-4 pb-10 text-hvit">
-			<h1 class="font-heading text-5xl md:text-6xl mb-2">Fjordly</h1>
-			<p class="text-xl mb-6">Leirstad ved Nordfjorden</p>
-			<div class="flex flex-wrap gap-3">
-				<a href="/leirar" class="bg-oransje text-hvit px-5 py-3 rounded-lg font-semibold">Sjå leirar</a>
-				<a href="/praktisk" class="bg-hvit text-burgunder px-5 py-3 rounded-lg font-semibold">Praktisk for føresette</a>
-			</div>
+<section class="hero">
+	<div class="hero__tekst hero__tekst--oransje">
+		<h1>Ein himmelsk leirstad i Nordfjord</h1>
+		<p class="hero__ingress">Kom på leir, lei hytter til gruppa di, eller samle familien til dei store dagane.</p>
+		<div class="knapperad">
+			<a class="f-knapp" href="/forespurnad">Send førespurnad</a>
+			<a class="f-knapp f-knapp--beige" href="/leirar">Sjå leirane</a>
+		</div>
+	</div>
+	<div class="hero__bilete hero__bilete--framside">
+		<img src="/bilete/fly.jpg" alt="Fjordly sett frå lufta, med hovudhuset, hyttene og Nordfjorden bak" />
+	</div>
+</section>
+
+<section class="ramme seksjon">
+	<h2 class="f-h2">Kva vil du bruke Fjordly til?</h2>
+	<div class="vegar">
+		<div class="veg">
+			<img class="f-bilete" src="/bilete/vinter.jpg" alt="Snødekt holme og badebrygge ved fjorden" />
+			<h3>Vere med på leir</h3>
+			<p class="f-tekst">Acta har leirar for barn og unge her gjennom heile året, frå fireåringar med følgje til tenåringar.</p>
+			<a class="f-lenkje" href="/leirar">Sjå leirar og arrangement<img src="/bilete/pil-or.png" alt="" /></a>
+		</div>
+		<div class="veg">
+			<img class="f-bilete bilete-rett" src="/bilete/hytter.jpg" alt="Dei grå hyttene på Fjordly med plenen framfor" />
+			<h3>Overnatte med gruppa</h3>
+			<p class="f-tekst">Sju hytter med om lag 100 sengeplassar. Lag maten sjølve, eller la kjøkenet vårt gjere det.</p>
+			<a class="f-lenkje" href="/overnatting">Sjå hyttene<img src="/bilete/pil-or.png" alt="" /></a>
+		</div>
+		<div class="veg">
+			<img class="f-bilete f-bilete--venstre" src="/bilete/dekka.jpg" alt="Langbord dekte til selskap, med utsikt mot fjorden" />
+			<h3>Samle folk til selskap</h3>
+			<p class="f-tekst">Konfirmasjon, minnesamvær, kurs eller årsmøte. Vi dekkjer til, og fjorden ligg rett utanfor vindauget.</p>
+			<a class="f-lenkje" href="/selskap">Sjå lokala<img src="/bilete/pil-or.png" alt="" /></a>
 		</div>
 	</div>
 </section>
 
-<section class="container mx-auto px-4 py-12">
-	<div class="flex items-end justify-between gap-4 mb-6">
-		<h2 class="font-heading text-3xl">Neste leirar</h2>
-		<a href="/leirar" class="text-oransje font-semibold">Alle leirar og arrangement</a>
-	</div>
-	<div class="grid md:grid-cols-3 gap-6">
-		{#each data.arrangements as item}
-			<CampCard {item} />
-		{/each}
-	</div>
-</section>
-
-<section class="container mx-auto px-4 py-8">
-	<h2 class="font-heading text-3xl mb-6">Eg er...</h2>
-	<div class="grid md:grid-cols-3 gap-6">
-		<a href="/praktisk" class="bg-hvit rounded-xl p-6 shadow">
-			<h3 class="font-heading text-2xl mb-2">Føresett</h3>
-			<p>Praktisk info og lenkje til påmelding.</p>
-		</a>
-		<a href="/leirar" class="bg-hvit rounded-xl p-6 shadow">
-			<h3 class="font-heading text-2xl mb-2">Ungdom</h3>
-			<p>Finn din leir.</p>
-		</a>
-		<a href="/booking" class="bg-hvit rounded-xl p-6 shadow">
-			<h3 class="font-heading text-2xl mb-2">Gruppe / leiar</h3>
-			<p>Booking eller bli frivillig.</p>
-		</a>
+<section class="neste f-mork">
+	<div class="ramme seksjon">
+		<h2 class="f-h2">Neste på Fjordly</h2>
+		<div class="f-rader">
+			{#each data.leirar as leir}
+				<a class="neste__rad" href="/leirar">
+					<span class="neste__dato">{leir.framsidedato} <span>{leir.framsidemanad}</span></span>
+					<span class="neste__namn">{leir.namn}</span>
+					<span class="neste__info">{leir.frammeinfo || leir.kven}</span>
+				</a>
+			{/each}
+		</div>
+		<div>
+			<a class="f-knapp f-knapp--rosa" href="/leirar">Alle leirar og arrangement</a>
+		</div>
 	</div>
 </section>
 
-<section class="container mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
-	<img src="/placeholders/hytter.svg" alt="Plasshaldar: hytter" class="rounded-xl w-full" />
-	<div>
-		<h2 class="font-heading text-3xl mb-4">Om staden</h2>
-		<p class="font-serif mb-4">
-			Fjordly Ungdomssenter ligg ved Nordfjorden på Bryggja. Acta har leirar her, og grupper kan leige plassen.
-		</p>
-		<a href="/om-fjordly" class="text-oransje font-semibold">Om Fjordly</a>
+<section class="holme">
+	<div class="holme__bilete">
+		<img src="/bilete/holme.jpg" alt="Flyfoto av holmen Fjordly ligg på, med skog rundt og veg inn til land" />
+	</div>
+	<div class="holme__tekst">
+		<h2 class="f-h2">Ein holme å boltre seg på</h2>
+		<p>Ute finn du kajakkar, kanoar, joller og steadybåtar, badebrygge, fotballbane, sandvolleyball og bålplass.</p>
+		<p>Inne er det biljard, bordtennis, jakkolo, brettspel, piano og gitar. Og når det er nok lyd, er bønehytta open på kvardagar mellom 10 og 19.</p>
 	</div>
 </section>
 
-<section class="bg-hvit/60 py-12">
-	<div class="container mx-auto px-4">
-		<h2 class="font-heading text-3xl mb-4">Grupper</h2>
-		<p class="mb-6">Leige hytter og hus til leir, helg eller samling. Førespurnaden lovar ikkje ledig kapasitet.</p>
-		<a href="/booking" class="bg-rodbrun text-hvit px-5 py-3 rounded-lg font-semibold">Booking</a>
+<section class="band band--oransje">
+	<div class="ramme band__rad">
+		<img class="band__symbol" src="/bilete/hjarte-bu.png" alt="" />
+		<div class="band__tekst">
+			<h2 class="f-h2">Bygd av folket i fjorden</h2>
+			<p class="f-ingress">Frivillige lagar mat, vaskar, snekrar, ber og leier leir. Bli med nokre timar i året, eller gje ei gåve på Vipps 506518.</p>
+			<div class="knapperad">
+				<a class="f-knapp" href="mailto:fjordly@normisjon.no">Bli frivillig</a>
+				<a class="f-knapp f-knapp--beige" href="https://normisjon.profundo.no/gi_normisjonsof">Gje ei gåve</a>
+			</div>
+		</div>
 	</div>
 </section>

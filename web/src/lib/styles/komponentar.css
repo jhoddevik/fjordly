@@ -1,0 +1,64 @@
+/* Designelementa til Fjordly. Lastar du denne, må tokens.css lastast først. Sjå element.html for alle i bruk. */
+
+/* Skrift */
+.f-side { margin: 0; background: var(--beige); color: var(--burgunder); font-family: var(--skrift-tekst); font-size: 20px; line-height: 1.5; }
+.f-tittel, .f-h2, .f-h3, .f-tal { margin: 0; font-family: var(--skrift-overskrift); font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+.f-tittel { font-weight: 700; font-size: clamp(44px, 5.6vw, 80px); line-height: 1; }
+.f-h2 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.06; }
+.f-h3 { font-size: 30px; line-height: 1.15; }
+.f-tal { font-size: 38px; line-height: 1.1; }
+.f-ingress { margin: 0; font-size: 25px; font-weight: 600; line-height: 1.4; }
+.f-tekst { margin: 0; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+
+/* Tastaturfokus */
+.f-side :focus-visible { outline: 3px solid var(--burgunder); outline-offset: 3px; }
+.f-side .f-mork :focus-visible { outline-color: var(--beige); }
+
+/* Knappar og lenkjer */
+.f-knapp { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; box-sizing: border-box; padding: 12px 28px; border: 0; border-radius: var(--hjorne-knapp); background: var(--burgunder); color: var(--beige); font: 600 19px var(--skrift-tekst); text-decoration: none; cursor: pointer; }
+.f-knapp:hover { color: var(--beige); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.f-knapp--beige { background: var(--beige); }
+.f-knapp--rosa { background: var(--rosa); }
+.f-knapp--beige, .f-knapp--rosa, .f-knapp--beige:hover, .f-knapp--rosa:hover { color: var(--burgunder); }
+.f-lenkje { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--burgunder); font-size: 20px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.f-lenkje:hover { color: var(--brun); }
+.f-lenkje img { width: 22px; height: 22px; }
+
+/* Val: knappar der éin er vald. Set aria-pressed="true" på den valde. */
+.f-valgruppe { display: flex; flex-wrap: wrap; gap: 10px; }
+.f-val { min-height: 52px; padding: 8px 22px; border: 2px solid var(--burgunder); border-radius: 0 0 20px 0; background: var(--kvit); color: var(--burgunder); font: 600 19px var(--skrift-tekst); cursor: pointer; }
+.f-val[aria-pressed='true'] { background: var(--burgunder); color: var(--beige); }
+
+/* Skjemafelt */
+.f-felt { display: flex; flex-direction: column; gap: 8px; }
+.f-felt label { font-size: 19px; font-weight: 600; }
+.f-felt input, .f-felt textarea { width: 100%; box-sizing: border-box; min-height: 54px; padding: 12px 16px; border: 2px solid var(--burgunder); border-radius: 0; background: var(--kvit); color: var(--burgunder); font: 400 20px var(--skrift-tekst); }
+
+/* Kalender. Set aria-pressed="true" på valde dagar og disabled på dagar som ikkje kan veljast. */
+.f-pil { width: 52px; height: 52px; border: 2px solid var(--burgunder); border-radius: 0 0 18px 0; background: var(--kvit); color: var(--burgunder); font: 600 24px var(--skrift-tekst); cursor: pointer; }
+.f-manad { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.f-vekedag { padding-bottom: 4px; font-size: 16px; text-align: center; }
+.f-dag { height: 48px; padding: 0; box-sizing: border-box; border: 2px solid var(--burgunder); background: var(--kvit); color: var(--burgunder); font: 600 18px var(--skrift-tekst); cursor: pointer; }
+.f-dag[aria-pressed='true'] { background: var(--burgunder); color: var(--beige); }
+.f-dag--opptatt { border-color: transparent; background: transparent; text-decoration: line-through; cursor: default; }
+.f-dag--delvis { border-color: transparent; background: linear-gradient(135deg, transparent 50%, var(--kvit) 50%) border-box; cursor: default; }
+
+/* Flater */
+.f-panel { box-sizing: border-box; padding: 40px 36px 56px; border-radius: 0 0 96px 0; background: var(--burgunder); color: var(--beige); display: flex; flex-direction: column; gap: 22px; }
+.f-panel__linjer { padding: 20px 0; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; display: flex; flex-direction: column; gap: 14px; }
+.f-panel__linje { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 19px; line-height: 1.35; }
+.f-kort { box-sizing: border-box; padding: 36px 36px 44px; border-radius: 0 0 64px 0; background: var(--kvit); display: flex; flex-direction: column; gap: 12px; }
+
+/* Rader */
+.f-rader { border-bottom: 2px solid currentColor; }
+.f-rad { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 40px; padding: 24px 0; border-top: 2px solid currentColor; }
+.f-rad__dato { flex: 0 0 270px; }
+.f-rad__namn { flex: 1 1 220px; }
+.f-rad__info { flex: 1 1 200px; }
+.f-stolpe { height: 22px; background: var(--beige); }
+.f-stolpe > span { display: block; height: 22px; border-radius: 0 0 22px 0; background: var(--oransje); }
+
+/* Bilete: eitt stort hjørne, aldri alle fire */
+.f-bilete { display: block; width: 100%; object-fit: cover; border-radius: 0 0 96px 0; }
+.f-bilete--venstre { border-radius: 0 0 0 96px; }
+.f-bilete--topp { border-radius: 96px 0 0 0; }

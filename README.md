@@ -1,11 +1,11 @@
 # Fjordly
 
-Første versjon av nettstaden og Sanity CMS for Fjordly Ungdomssenter.
+Prototype av nettstaden og Sanity CMS for Fjordly Ungdomssenter.
 
 - `web/` — SvelteKit-sida
-- `studio/` — Sanity Studio (eige prosjekt, ikkje Holmely `tl1nn62y`)
+- `studio/` — Sanity Studio for prosjekt `ottu0bcu`, dataset `production`
 
-Heile den offentlege sida er på nynorsk. Acta-leirar blir viste her og lenkjer til pameldinger.no. Fjordly tek ikkje imot påmelding eller betaling i denne versjonen.
+Heile den offentlege sida er på nynorsk. Acta-leirar blir viste her og lenkjer til pameldinger.no. Førespurnaden lovar ikkje ledig plass og tek ikkje imot betaling.
 
 ## Køyre lokalt
 
@@ -16,7 +16,7 @@ cp studio/.env.example studio/.env
 npm run dev
 ```
 
-Sida køyrer på http://localhost:5173. Sanity-prosjektet er `ottu0bcu`, dataset `production`. Når prosjektet er tomt, viser sida dømeinnhald som er merkt som døme.
+Sida køyrer på http://localhost:5173. Når Sanity er tomt eller ikkje kan lesast, viser sida dømeinnhald som er merkt som døme.
 
 Studio:
 
@@ -24,23 +24,23 @@ Studio:
 npm run dev:studio
 ```
 
-Studio køyrer på http://localhost:3333.
-
-## Sanity-prosjekt
+## Sanity
 
 Fjordly brukar prosjekt `ottu0bcu` og dataset `production`. Holmely-prosjektet `tl1nn62y` skal ikkje brukast.
 
-1. Kopier `web/.env.example` til `web/.env` og `studio/.env.example` til `studio/.env`.
-2. Lage ein API-token med skrivetilgang og setje `SANITY_API_TOKEN` i `web/.env` dersom bookingførespurnader skal lagrast i Sanity. Token skal ikkje inn i git.
-3. Legge inn CORS-origins for lokal utvikling og den seinare produksjonsadressa.
-4. Publisere skjemaet frå `studio/` og leggje inn godkjent innhald.
+Opptatte periodar og prisar er eigne dokumenttypar. Prisfelt som står tomme blir viste som `[PRIS]`. Sengetal som ikkje er stadfesta står som `[TAL SENGER]`.
 
-Til innhald er publisert, viser sida dømeinnhald. Det innhaldet er ikkje godkjent som publisert fakta.
+Skriving krev `SANITY_API_TOKEN`. Token skal ikkje inn i git.
 
-## Det som framleis må stadfestast
+```bash
+SANITY_API_TOKEN=... node studio/scripts/seed-dummy.mjs
+```
 
-- Kontaktnamn og personlege telefonnummer, før lansering
-- Om gåvenummer og Profundo-lenkje framleis gjeld
-- Godkjende bilete. Første versjon brukar plasshaldarar, ikkje leirbilete av barn
-- Romplanen frå juni 2022 skal ikkje publiserast før Fjordly stadfestar at han gjeld
-- Sengetal, dagleg leiar, Fjordlydag 2027 og Instagram er ikkje lagde inn som fakta
+Utan token viser sida dømeinnhald frå kodebasen.
+
+## Det som framleis er døme
+
+- Leirdatoar, kalenderperiodar, prisar og sengetal
+- Bileta er skjermbilete til utvikling
+- Logoen må godkjennast av Normisjon
+- Kalenderen viser ikkje alle bookingar

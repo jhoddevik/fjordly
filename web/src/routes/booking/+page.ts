@@ -1,5 +1,5 @@
-import { loadPage } from '#lib/content/load';
+import { redirect } from '@sveltejs/kit';
 
-export async function load() {
-	return { page: await loadPage('booking') };
+export function load() {
+	redirect(308, '/forespurnad');
 }

@@ -1,0 +1,1152 @@
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+}
+
+a {
+	color: var(--burgunder);
+}
+
+a:hover {
+	color: var(--brun);
+}
+
+a.f-knapp,
+a.f-knapp:hover {
+	color: var(--beige);
+}
+
+a.f-knapp--beige,
+a.f-knapp--beige:hover,
+a.f-knapp--rosa,
+a.f-knapp--rosa:hover {
+	color: var(--burgunder);
+}
+
+.f-side {
+	overflow-x: hidden;
+}
+
+.ramme {
+	width: 100%;
+	max-width: var(--breidde);
+	margin: 0 auto;
+	box-sizing: border-box;
+	padding-left: clamp(20px, 4vw, 48px);
+	padding-right: clamp(20px, 4vw, 48px);
+}
+
+.topp {
+	background: var(--beige);
+	color: var(--burgunder);
+}
+
+.topp__rad {
+	min-height: 100px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.topp__logo {
+	display: inline-flex;
+	align-items: center;
+	min-height: 60px;
+}
+
+.topp__logo img {
+	display: block;
+	width: 223px;
+	height: 60px;
+}
+
+.hovudmeny {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+}
+
+.hovudmeny a,
+.mobilmeny a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--burgunder);
+	font-size: 19px;
+	font-weight: 600;
+	text-decoration: none;
+	text-decoration-thickness: 3px;
+	text-underline-offset: 8px;
+	text-decoration-color: var(--oransje);
+}
+
+.hovudmeny a[aria-current='page'],
+.mobilmeny a[aria-current='page'] {
+	text-decoration: underline;
+}
+
+.menyknapp {
+	display: none;
+	min-height: 48px;
+	padding: 0 22px;
+	border: 0;
+	background: var(--burgunder);
+	color: var(--beige);
+	font: 600 18px var(--skrift-tekst);
+	border-radius: 0 0 18px 0;
+	cursor: pointer;
+}
+
+.mobilmeny {
+	display: none;
+	padding: 8px 20px 28px;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.mobilmeny a {
+	min-height: 52px;
+	font-size: 24px;
+}
+
+.mobilmeny .f-knapp {
+	margin-top: 12px;
+	align-self: flex-start;
+}
+
+@media (max-width: 1199px) {
+	.hovudmeny {
+		display: none;
+	}
+
+	.menyknapp {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.mobilmeny--open {
+		display: flex;
+	}
+}
+
+.botn {
+	background: var(--burgunder);
+	color: var(--beige);
+}
+
+.botn a {
+	color: var(--beige);
+}
+
+.botn__indre {
+	padding-top: 72px;
+	padding-bottom: 48px;
+	display: flex;
+	flex-direction: column;
+	gap: 56px;
+}
+
+.botn__rutenett {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+	gap: 40px;
+}
+
+.botn__kolonne {
+	display: flex;
+	flex-direction: column;
+}
+
+.botn__kolonne--logo {
+	gap: 14px;
+}
+
+.botn__logo {
+	display: block;
+	width: 267px;
+	height: 72px;
+}
+
+.botn a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 19px;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.botn__eigar {
+	font-size: 18px;
+	line-height: 1.5;
+}
+
+.dummy {
+	background: var(--rosa);
+	color: var(--burgunder);
+	padding: 12px clamp(20px, 4vw, 48px);
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.hero {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+}
+
+.hero__tekst {
+	flex: 1 1 480px;
+	box-sizing: border-box;
+	padding: clamp(40px, 5vw, 80px) clamp(20px, 5vw, 80px);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 32px;
+}
+
+.hero__tekst--oransje {
+	background: var(--oransje);
+	color: var(--burgunder);
+}
+
+.hero__tekst--burgunder {
+	background: var(--burgunder);
+	color: var(--rosa);
+	padding: clamp(48px, 6vw, 96px) clamp(20px, 5vw, 80px);
+	gap: 28px;
+}
+
+.hero__bilete {
+	flex: 1.15 1 480px;
+	min-height: clamp(320px, 46vw, 680px);
+	position: relative;
+}
+
+.hero__bilete--leir {
+	flex: 1 1 480px;
+	min-height: clamp(280px, 34vw, 500px);
+}
+
+.hero__bilete img {
+	display: block;
+	object-fit: cover;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.hero__bilete--framside img {
+	border-radius: 0 0 var(--hjorne-stort) 0;
+}
+
+.hero__bilete--leir img {
+	border-radius: 0 0 0 clamp(80px, 13vw, 200px);
+}
+
+.hero h1 {
+	margin: 0;
+	font-family: var(--skrift-overskrift);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+	font-size: clamp(50px, 6.6vw, 96px);
+	line-height: 0.98;
+}
+
+.hero--leir h1 {
+	font-size: clamp(46px, 6.2vw, 90px);
+	line-height: 1;
+	color: var(--rosa);
+}
+
+.hero__ingress {
+	margin: 0;
+	font-size: 25px;
+	font-weight: 600;
+	line-height: 1.4;
+	max-width: 24em;
+	text-wrap: pretty;
+}
+
+.hero--leir .hero__ingress {
+	font-size: 24px;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--rosa);
+}
+
+.knapperad {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.seksjon {
+	padding-top: clamp(72px, 8vw, 120px);
+	padding-bottom: clamp(72px, 8vw, 120px);
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+}
+
+.seksjon--tett {
+	padding-top: clamp(64px, 7vw, 104px);
+	padding-bottom: clamp(64px, 7vw, 104px);
+	gap: 40px;
+}
+
+.vegar {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+	gap: 56px 40px;
+}
+
+.veg {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.veg img {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+}
+
+.veg h3 {
+	margin: 0;
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	font-size: 36px;
+	line-height: 1.1;
+}
+
+.veg .f-lenkje {
+	margin-top: auto;
+}
+
+.bilete-rett {
+	border-radius: 0;
+}
+
+.neste {
+	background: var(--burgunder);
+	color: var(--rosa);
+}
+
+.neste .f-h2,
+.neste a {
+	color: var(--rosa);
+}
+
+.neste__rad {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 40px;
+	padding: 26px 0;
+	border-top: 2px solid var(--rosa);
+	color: var(--rosa);
+	text-decoration: none;
+}
+
+.neste__dato {
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	flex: 0 0 340px;
+	max-width: 100%;
+	font-size: 42px;
+	line-height: 1.05;
+}
+
+.neste__dato span {
+	font-size: 26px;
+}
+
+.neste__namn {
+	flex: 1 1 220px;
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	font-size: 30px;
+	line-height: 1.15;
+}
+
+.neste__info {
+	flex: 1 1 240px;
+	font-size: 20px;
+	line-height: 1.4;
+}
+
+.holme {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: clamp(40px, 6vw, 96px);
+	padding: clamp(72px, 8vw, 128px) 0;
+}
+
+.holme__bilete {
+	flex: 1.3 1 480px;
+	min-width: 0;
+}
+
+.holme__bilete img {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	border-radius: 0 clamp(80px, 13vw, 200px) 0 0;
+}
+
+.holme__tekst {
+	flex: 1 1 360px;
+	min-width: 0;
+	box-sizing: border-box;
+	padding: 0 clamp(20px, 5vw, 80px) 0 clamp(20px, 2vw, 32px);
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.holme__tekst p {
+	margin: 0;
+	font-size: 22px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.band {
+	padding-top: clamp(64px, 7vw, 104px);
+	padding-bottom: clamp(64px, 7vw, 104px);
+}
+
+.band--oransje {
+	background: var(--oransje);
+	color: var(--burgunder);
+}
+
+.band--rosa {
+	background: var(--rosa);
+	color: var(--burgunder);
+}
+
+.band--kvit {
+	background: var(--kvit);
+}
+
+.band__rad {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 48px 80px;
+}
+
+.band__symbol {
+	width: clamp(130px, 20vw, 280px);
+	height: auto;
+}
+
+.band__symbol--folk {
+	width: clamp(130px, 18vw, 240px);
+}
+
+.band__tekst {
+	flex: 1 1 440px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.filterrad {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.leirliste {
+	display: flex;
+	flex-direction: column;
+	border-bottom: 2px solid var(--burgunder);
+}
+
+.leirrad {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px 40px;
+	padding: 32px 0;
+	border-top: 2px solid var(--burgunder);
+}
+
+.leirrad__dato {
+	flex: 0 0 250px;
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+
+.leirrad__dagar {
+	font-size: 52px;
+	line-height: 1.15;
+}
+
+.leirrad__manad {
+	font-size: 26px;
+	line-height: 1.3;
+}
+
+.leirrad__tekst {
+	flex: 1 1 320px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.leirrad h3 {
+	margin: 0;
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	font-size: 34px;
+	line-height: 1.1;
+}
+
+.leirrad__kven {
+	font-size: 21px;
+	line-height: 1.4;
+}
+
+.overnatting-hero {
+	position: relative;
+}
+
+.overnatting-hero > img {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	height: clamp(300px, 44vw, 640px);
+}
+
+.overnatting-hero__kort {
+	position: relative;
+	margin-top: clamp(-160px, -9vw, -48px);
+	background: var(--oransje);
+	max-width: 860px;
+	box-sizing: border-box;
+	padding: clamp(32px, 4vw, 60px);
+	border-radius: 0 0 clamp(64px, 9vw, 140px) 0;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.overnatting-hero h1 {
+	margin: 0;
+	font-family: var(--skrift-overskrift);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	font-size: clamp(44px, 5.8vw, 84px);
+	line-height: 1;
+}
+
+.hytter-topp {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 20px 64px;
+}
+
+.hytter-topp > :first-child {
+	flex: 1.2 1 420px;
+}
+
+.hytter-topp p {
+	flex: 1 1 340px;
+	font-size: 21px;
+}
+
+.hytter {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+	gap: 28px;
+}
+
+.hyttekort h3 {
+	font-size: 36px;
+	line-height: 1.1;
+}
+
+.stovebilete {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	height: clamp(260px, 44vw, 600px);
+	border-radius: clamp(80px, 12vw, 180px) 0 0 0;
+}
+
+.matval {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+	gap: 40px 72px;
+}
+
+.matval h3 {
+	margin: 0;
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	font-size: 32px;
+}
+
+.vite {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 40px 96px;
+}
+
+.vite > :first-child {
+	flex: 1 1 300px;
+}
+
+.vite__rader {
+	flex: 2 1 460px;
+	border-bottom: 2px solid var(--burgunder);
+}
+
+.vite__rad {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 40px;
+	padding: 24px 0;
+	border-top: 2px solid var(--burgunder);
+}
+
+.vite__rad h3 {
+	margin: 0;
+	flex: 0 1 240px;
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	font-size: 26px;
+	line-height: 1.2;
+}
+
+.vite__rad p {
+	flex: 1 1 340px;
+}
+
+.selskap-topp {
+	padding-top: clamp(40px, 5vw, 72px);
+	padding-bottom: clamp(40px, 4vw, 56px);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 28px 64px;
+}
+
+.selskap-topp h1 {
+	margin: 0;
+	flex: 1.5 1 480px;
+	font-family: var(--skrift-overskrift);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	font-size: clamp(46px, 6.4vw, 92px);
+	line-height: 1;
+}
+
+.selskap-topp__side {
+	flex: 1 1 340px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	align-items: flex-start;
+}
+
+.selskap-topp p {
+	margin: 0;
+	font-size: 23px;
+	line-height: 1.5;
+}
+
+.fullbilete {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	height: clamp(280px, 42vw, 620px);
+	border-radius: 0 0 var(--hjorne-stort) 0;
+}
+
+.todelt {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+	gap: 72px 80px;
+}
+
+.todelt__del {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	align-items: flex-start;
+}
+
+.todelt__del img {
+	width: 72px;
+	height: 72px;
+}
+
+.todelt__del p {
+	margin: 0;
+	font-size: 21px;
+	line-height: 1.5;
+}
+
+.kapasitet {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 48px 96px;
+}
+
+.kapasitet__tekst {
+	flex: 1 1 340px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.kapasitet__stolpar {
+	flex: 1.5 1 440px;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+}
+
+.kapasitet__rad {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.f-stolpe > span.stolpe-10 {
+	width: 10%;
+}
+
+.f-stolpe > span.stolpe-32 {
+	width: 32%;
+}
+
+.f-stolpe > span.stolpe-100 {
+	width: 100%;
+}
+
+.kapasitet__namn {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 16px;
+	font-size: 22px;
+	font-weight: 600;
+}
+
+.matband {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	background: var(--rosa);
+}
+
+.matband__tekst {
+	flex: 1 1 460px;
+	box-sizing: border-box;
+	padding: clamp(56px, 7vw, 112px) clamp(20px, 5vw, 80px);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 24px;
+}
+
+.matband__tekst p {
+	margin: 0;
+	font-size: 22px;
+	line-height: 1.5;
+}
+
+.matband__bilete {
+	flex: 1 1 460px;
+	min-height: clamp(320px, 36vw, 520px);
+	position: relative;
+}
+
+.matband__bilete img {
+	display: block;
+	object-fit: cover;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: clamp(80px, 12vw, 180px) 0 0 0;
+}
+
+.steg {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+	gap: 40px 56px;
+}
+
+.steg__tal {
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	font-size: 64px;
+	line-height: 1;
+	color: var(--brun);
+}
+
+.steg h3 {
+	margin: 0;
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	font-size: 28px;
+	line-height: 1.15;
+}
+
+.kalender-side {
+	padding-top: clamp(32px, 4vw, 64px);
+	padding-bottom: clamp(64px, 7vw, 104px);
+	display: flex;
+	flex-direction: column;
+	gap: 44px;
+}
+
+.kalender-side__intro {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.kalender-side__intro p {
+	margin: 0;
+	font-size: 22px;
+	line-height: 1.5;
+	max-width: 34em;
+}
+
+.kalender-oppsett {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 56px 64px;
+}
+
+.kalender-hovud {
+	flex: 2 1 560px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 36px;
+}
+
+.kalender-gruppe {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.kalender-nar {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.kalender-nar__topp {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.kalender-piler {
+	display: flex;
+	gap: 10px;
+}
+
+.kalender-manadar {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+	gap: 36px 40px;
+}
+
+.kalender-manad {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.kalender-manad h3 {
+	margin: 0;
+	font-size: 21px;
+	font-weight: 700;
+}
+
+.kalender-teiknforklaring {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 28px;
+}
+
+.kalender-teikn {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 18px;
+}
+
+.kalender-teikn span[aria-hidden='true'] {
+	width: 26px;
+	height: 26px;
+	box-sizing: border-box;
+	border: 2px solid var(--burgunder);
+	background: var(--kvit);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 15px;
+}
+
+.kalender-teikn--delvis span[aria-hidden='true'] {
+	background: linear-gradient(135deg, var(--beige) 50%, var(--kvit) 50%);
+}
+
+.kalender-teikn--opptatt span[aria-hidden='true'] {
+	border-color: var(--beige);
+	background: var(--beige);
+	text-decoration: line-through;
+}
+
+.kalender-val {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px 56px;
+}
+
+.kalender-val input {
+	width: 150px;
+}
+
+.kalender-sideaside {
+	flex: 1 1 340px;
+	min-width: 0;
+}
+
+.prisar-band {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 40px 96px;
+}
+
+.prisar-band__tekst {
+	flex: 1 1 300px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.prisar-band__liste {
+	flex: 2 1 460px;
+}
+
+.prisrad__pris {
+	flex: 0 0 130px;
+	font-size: 24px;
+	font-weight: 700;
+}
+
+.skjema-side {
+	padding-top: clamp(32px, 4vw, 64px);
+	padding-bottom: clamp(72px, 8vw, 120px);
+}
+
+.skjema-oppsett {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 56px 80px;
+}
+
+.skjema {
+	flex: 1.8 1 520px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 52px;
+}
+
+.skjema__intro {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.skjema__intro p {
+	margin: 0;
+	font-size: 22px;
+	line-height: 1.5;
+}
+
+.skjema section {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.skjema h2 {
+	font-size: 32px;
+}
+
+.felt-rutenett {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+	gap: 24px;
+}
+
+.felt-rutenett--kontakt {
+	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.skjema-sideaside {
+	flex: 1 1 320px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.oppsummering {
+	background: var(--burgunder);
+	color: var(--rosa);
+	padding: 40px 36px 52px;
+	border-radius: 0 0 96px 0;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.oppsummering__type {
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	font-size: 40px;
+	line-height: 1.08;
+}
+
+.oppsummering__linjer,
+.oppsummering__rom {
+	font-size: 21px;
+	line-height: 1.5;
+}
+
+.oppsummering__rom {
+	border-top: 2px solid var(--rosa);
+	padding-top: 20px;
+}
+
+.kontaktblokk {
+	padding: 32px 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.kontaktblokk p {
+	margin: 0;
+	font-size: 21px;
+}
+
+.kontaktblokk__telefon {
+	font-family: var(--skrift-overskrift);
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	font-size: 36px;
+	color: var(--burgunder);
+	text-decoration: none;
+}
+
+.takk {
+	min-height: 560px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 28px;
+}
+
+.takk img {
+	width: 140px;
+	height: auto;
+}
+
+.takk p {
+	margin: 0;
+	font-size: 23px;
+	line-height: 1.5;
+}
+
+.f-knapp--send {
+	min-height: 60px;
+	padding: 12px 36px;
+	font-size: 21px;
+	border-radius: 0 0 26px 0;
+}
+
+.f-val--beige {
+	background: var(--beige);
+}
+
+.f-val--beige[aria-pressed='true'] {
+	background: var(--burgunder);
+}
+
+.tom-liste {
+	margin: 0;
+	padding: 32px 0;
+	border-top: 2px solid var(--burgunder);
+}
+
+.feilside {
+	padding-top: 64px;
+	padding-bottom: 96px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+}
+
+.skjemafeil {
+	margin: 0;
+	padding: 16px 18px;
+	background: var(--kvit);
+	border: 2px solid var(--burgunder);
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.hovudmeny a.f-knapp,
+.hovudmeny a.f-knapp:hover,
+.mobilmeny a.f-knapp,
+.mobilmeny a.f-knapp:hover,
+.neste a.f-knapp,
+.neste a.f-knapp:hover {
+	color: var(--beige);
+}
+
+.neste a.f-knapp--rosa,
+.neste a.f-knapp--rosa:hover {
+	color: var(--burgunder);
+}

@@ -1,10 +1,14 @@
 # Fjordly Studio
 
-Sanity Studio for Fjordly. Prosjektet skal vere eige, ikkje Holmely `tl1nn62y`.
+Sanity Studio for Fjordly. Prosjekt `ottu0bcu`, dataset `production`.
 
-1. Prosjekt-ID er `ottu0bcu`. Dataset er `production`.
-2. Kopier `.env.example` til `.env`.
-3. `npm install` og `npm run dev`.
-4. Ikkje bruk Holmely-prosjektet `tl1nn62y`.
+Ikkje bruk Holmely-prosjektet `tl1nn62y`.
 
-Fjordly og Acta publiserer kvar sine arrangementstypar. Acta-leir krev lenkje til pameldinger.no. Studio lagrar ikkje påmeldingar i første versjon.
+```bash
+cp .env.example .env
+npm run dev
+```
+
+Studio køyrer på http://localhost:3333.
+
+Dømeinnhald kan skrivast inn med `scripts/seed-dummy.mjs` når `SANITY_API_TOKEN` er sett. Token skal ikkje inn i git.
