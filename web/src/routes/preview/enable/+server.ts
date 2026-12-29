@@ -20,7 +20,8 @@ export async function GET({ url, cookies, request }) {
 	let destinasjon = pathname;
 	cookies.set(PRESENTATION_COOKIE, '1', previewCookieAttrs(url, request));
 
-	if (token && client) {
+	const secret = url.searchParams.get('sanity-preview-secret');
+	if (token && client && secret) {
 		try {
 			const { isValid, redirectTo } = await validatePreviewUrl(
 				client.withConfig({ token, useCdn: false, perspective: 'published', stega: false }),

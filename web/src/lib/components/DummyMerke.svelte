@@ -7,7 +7,7 @@
 	}: { show?: boolean; preview?: boolean; manglarToken?: boolean; presentation?: boolean } = $props();
 </script>
 
-{#if preview && manglarToken}
+{#if (preview || presentation) && manglarToken}
 	<p class="dummy">
 		Førehandsvising viser publisert innhald. Utkast krev SANITY_VIEWER_TOKEN på tenaren. Token skal ikkje inn i git.
 	</p>
@@ -15,7 +15,7 @@
 	<p class="dummy">Førehandsvising av utkast. Endringar synest her før publisering.</p>
 {:else if presentation}
 	<p class="dummy">
-		Presentasjon viser publisert innhald. Utkast krev SANITY_VIEWER_TOKEN på tenaren. Token skal ikkje inn i git.
+		Presentasjon viser publisert innhald. Utkastvising er ikkje slått på. Last Presentasjon på nytt.
 	</p>
 {/if}
 {#if show}

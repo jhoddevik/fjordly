@@ -47,9 +47,23 @@ function lokalHttp(url: URL): boolean {
 	);
 }
 
-/** Presentation set cookie i iframe. SameSite=None krev Secure; localhost er trygg kontekst. */
+/**
+ * Presentation set cookie i iframe.
+ * Lokalt er Studio og sida same-site på localhost, så Lax held.
+ * Safari tek ikkje imot Secure-informasjonskapslar på http://localhost.
+ * På https er Studio ofte på ein annan origin, og då krevst SameSite=None; Secure.
+ */
 export function previewCookieAttrs(url: URL, request: Request) {
-	const secure = url.protocol === 'https:' || lokalHttp(url);
+	if (lokalHttp(url)) {
+		return {
+			path: '/',
+			httpOnly: true,
+			sameSite: 'lax' as const,
+			secure: false,
+			maxAge: 60 * 60
+		};
+	}
+	const secure = url.protocol === 'https:';
 	const partitioned =
 		secure &&
 		request.headers.get('sec-fetch-dest') === 'iframe' &&
@@ -65,7 +79,15 @@ export function previewCookieAttrs(url: URL, request: Request) {
 }
 
 export function previewCookieClearAttrs(url: URL) {
-	const secure = url.protocol === 'https:' || lokalHttp(url);
+	if (lokalHttp(url)) {
+		return {
+			path: '/',
+			httpOnly: true,
+			sameSite: 'lax' as const,
+			secure: false
+		};
+	}
+	const secure = url.protocol === 'https:';
 	return {
 		path: '/',
 		httpOnly: true,

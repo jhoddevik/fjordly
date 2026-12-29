@@ -28,7 +28,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 	const presentation = framed || (event.cookies.get(PRESENTATION_COOKIE) === '1' && dest !== 'document');
 	event.locals.previewEnabled = previewEnabled;
-	event.locals.previewManglarToken = previewEnabled && !viewerToken();
+	event.locals.previewManglarToken = !viewerToken();
 	event.locals.presentation = presentation;
 	event.locals.stegaEnabled = previewEnabled || presentation;
 
