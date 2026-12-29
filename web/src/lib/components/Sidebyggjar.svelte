@@ -23,9 +23,34 @@
 
 	let { side, data }: { side: Side; data: SideData } = $props();
 	const typeAv = (seksjon: Side['seksjoner'][number]) => stegaClean(seksjon._type);
+	const demo = $derived(stegaClean(side.slug) === 'demo');
+	const demoNamn: Record<string, string> = {
+		seksjonHero: 'Hero',
+		seksjonVegar: 'Vegkort',
+		seksjonNeste: 'Nesteliste',
+		seksjonHolme: 'Holme',
+		seksjonBand: 'Band',
+		seksjonLeirliste: 'Leirliste',
+		seksjonTekstRad: 'Tekst og knapp',
+		seksjonHytter: 'Hytter',
+		seksjonBilete: 'Bilete',
+		seksjonMatval: 'Matval',
+		seksjonVite: 'Godt å vite',
+		seksjonSelskapTopp: 'Selskapstopp',
+		seksjonTodelt: 'Todelt',
+		seksjonKapasitet: 'Kapasitet',
+		seksjonMatband: 'Matband',
+		seksjonSteg: 'Steg',
+		seksjonKalender: 'Kalender',
+		seksjonPrisliste: 'Prisliste',
+		seksjonForespurnad: 'Førespurnadsskjema'
+	};
 </script>
 
 {#each side.seksjoner as seksjon (stegaClean(seksjon._key || seksjon._type))}
+	{#if demo}
+		<p class="dummy">Døme: {demoNamn[typeAv(seksjon)] || typeAv(seksjon)}</p>
+	{/if}
 	{#if typeAv(seksjon) === 'seksjonHero'}
 		<Hero {seksjon} />
 	{:else if typeAv(seksjon) === 'seksjonVegar'}

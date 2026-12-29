@@ -304,5 +304,6 @@ export const dummySider: Record<string, Side> = {
 };
 
 export function dummySide(slug: string): Side | null {
+	if (slug === 'demo') return null;
 	return Object.hasOwn(dummySider, slug) ? dummySider[slug] : null;
 }

@@ -15,6 +15,10 @@ export const structure: StructureResolver = (S) =>
         .child(S.document().schemaType('navigasjon').documentId('navigasjon').title('Navigasjon')),
       S.listItem().title('Sider').icon(DocumentsIcon).child(S.documentTypeList('side').title('Sider')),
       S.listItem()
+        .title('Demoside (utkast)')
+        .icon(DocumentIcon)
+        .child(S.document().schemaType('side').documentId('side-demo').title('Demoside: alle seksjonstypar')),
+      S.listItem()
         .title('Romplan (utkast)')
         .icon(DocumentIcon)
         .child(S.document().schemaType('romplan').documentId('romplan').title('Romplan')),
