@@ -12,7 +12,10 @@
 		<div class="f-rader">
 			{#each synlege as leir}
 				<a class="neste__rad" href="/leirar">
-					<span class="neste__dato">{leir.framsidedato} <span>{leir.framsidemanad}</span></span>
+					<span class={['neste__dato', leir.framsidedato.length > 10 && 'neste__dato--lang']}
+						>{leir.framsidedato}{#if leir.framsidemanad}
+							<span>{leir.framsidemanad}</span>{/if}</span
+					>
 					<span class="neste__namn">{leir.namn}</span>
 					<span class="neste__info">{leir.frammeinfo || leir.kven}</span>
 				</a>

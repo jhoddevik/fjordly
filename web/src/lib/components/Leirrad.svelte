@@ -8,8 +8,8 @@
 
 <article class="leirrad">
 	<div class="leirrad__dato">
-		<div class="leirrad__dagar">{leir.dag}</div>
-		<div class="leirrad__manad">{leir.manad}</div>
+		<div class={['leirrad__dagar', leir.dag.length > 10 && 'leirrad__dagar--lang']}>{leir.dag}</div>
+		{#if leir.manad}<div class="leirrad__manad">{leir.manad}</div>{/if}
 	</div>
 	<div class="leirrad__tekst">
 		<h3>{leir.namn}</h3>

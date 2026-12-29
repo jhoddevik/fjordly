@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {tryggLenkje} from '../../shared/trygg-lenkje.mjs'
+import {KlokkeslettInput} from '../components/KlokkeslettInput'
 
 export default defineType({
   name: 'arrangement',
@@ -29,10 +30,32 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'startTime',
+      title: 'Starttid',
+      type: 'string',
+      description: 'Valfritt. Til dømes 18:00 for Fjordlydag med middag. Tomt felt viser ikkje klokkeslett.',
+      components: {input: KlokkeslettInput},
+      validation: (Rule) =>
+        Rule.regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/, {name: 'klokkeslett'}).error(
+          'Skriv klokkeslett som 18:00.',
+        ),
+    }),
+    defineField({
       name: 'endDate',
       title: 'Til',
       type: 'date',
       description: 'Vel sluttdato. Tomt felt tyder same dag som Frå.',
+    }),
+    defineField({
+      name: 'endTime',
+      title: 'Sluttid',
+      type: 'string',
+      description: 'Valfritt. Tomt felt viser ikkje klokkeslett.',
+      components: {input: KlokkeslettInput},
+      validation: (Rule) =>
+        Rule.regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/, {name: 'klokkeslett'}).error(
+          'Skriv klokkeslett som 18:00.',
+        ),
     }),
     defineField({name: 'kven', title: 'Alderstekst', type: 'string'}),
     defineField({
@@ -52,9 +75,9 @@ export default defineType({
     defineField({name: 'visPaFramsida', title: 'Vis på framsida', type: 'boolean', initialValue: true}),
   ],
   preview: {
-    select: {title: 'title', gruppe: 'gruppe', startDate: 'startDate'},
-    prepare({title, gruppe, startDate}) {
-      return {title, subtitle: [gruppe, startDate].filter(Boolean).join(' · ')}
+    select: {title: 'title', gruppe: 'gruppe', startDate: 'startDate', startTime: 'startTime'},
+    prepare({title, gruppe, startDate, startTime}) {
+      return {title, subtitle: [gruppe, startDate, startTime].filter(Boolean).join(' · ')}
     },
   },
 })

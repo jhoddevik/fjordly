@@ -124,6 +124,8 @@ export async function loadLeirar(
 				gruppe?: Leirgruppe;
 				startDate?: string;
 				endDate?: string;
+				startTime?: string;
+				endTime?: string;
 				kven?: string;
 				externalRegistrationUrl?: string;
 				knapp?: string;
@@ -131,7 +133,7 @@ export async function loadLeirar(
 			}>
 		>(
 			`*[_type == "arrangement"] | order(startDate asc){
-				_id, title, gruppe, startDate, endDate, kven, externalRegistrationUrl, knapp, visPaFramsida
+				_id, title, gruppe, startDate, endDate, startTime, endTime, kven, externalRegistrationUrl, knapp, visPaFramsida
 			}`
 		);
 		if (!rows?.length) return { items: dummyLeirar, example: true };
@@ -140,7 +142,7 @@ export async function loadLeirar(
 			items: reinStyreverdiar(rows).map((row) => {
 				const fra = (row.startDate || '').slice(0, 10);
 				const til = (row.endDate || row.startDate || '').slice(0, 10);
-				const dato = dagManad(fra, til);
+				const dato = dagManad(fra, til, row.startTime, row.endTime);
 				return {
 					id: row._id,
 					namn: row.title || 'Arrangement',
