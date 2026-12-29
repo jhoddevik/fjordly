@@ -30,7 +30,12 @@ export default defineConfig({
           disable: '/preview/disable',
         },
       },
-      allowOrigins: ['http://localhost:3333', 'http://localhost:5173'],
+      allowOrigins: [
+        'http://localhost:3333',
+        'http://localhost:5173',
+        'http://127.0.0.1:3333',
+        'http://127.0.0.1:5173'
+      ],
       resolve: {
         mainDocuments: defineDocuments([
           {route: '/', filter: `_type == "side" && slug.current == "framside"`},

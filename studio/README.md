@@ -13,4 +13,4 @@ Studio køyrer på http://localhost:3333. Presentation peikar på http://localho
 
 Dømeinnhald kan skrivast inn med `scripts/seed-dummy.mjs` når `SANITY_API_TOKEN` er sett. Token skal ikkje inn i git.
 
-Utkastvising på sida krev `SANITY_VIEWER_TOKEN` i `web/.env`. Utan den tokenen viser Presentation publisert lokal side.
+Utkastvising på sida krev `SANITY_VIEWER_TOKEN` i `web/.env`. Utan den tokenen viser Presentation publisert lokal side. Start `npm run dev` på nytt etter at tokenet er lagt inn.

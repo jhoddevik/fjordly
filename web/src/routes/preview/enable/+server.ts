@@ -1,40 +1,33 @@
 import { redirect, type Cookies } from '@sveltejs/kit';
 import { validatePreviewUrl } from '@sanity/preview-url-secret';
 import { getSanityClient, viewerToken } from '#lib/sanity/client';
-import { PREVIEW_COOKIE, previewCookieValue, tryggSti } from '#lib/sanity/preview';
+import { PREVIEW_COOKIE, previewCookieAttrs, previewCookieValue, tryggSti } from '#lib/sanity/preview';
 
-async function setPreviewCookie(cookies: Cookies) {
-	cookies.set(PREVIEW_COOKIE, await previewCookieValue(), {
-		path: '/',
-		httpOnly: true,
-		sameSite: 'lax',
-		secure: false
-	});
+async function setPreviewCookie(cookies: Cookies, url: URL, request: Request) {
+	cookies.set(PREVIEW_COOKIE, await previewCookieValue(), previewCookieAttrs(url, request));
 }
 
-export async function GET({ url, cookies }) {
+export async function GET({ url, cookies, request }) {
 	const pathname = tryggSti(url.searchParams.get('sanity-preview-pathname'), url.origin);
 	const token = viewerToken();
 	const client = getSanityClient(false);
-	const secret = url.searchParams.get('sanity-preview-secret');
+	let destinasjon = pathname;
 
 	if (token && client) {
-		const { isValid, redirectTo } = await validatePreviewUrl(
-			client.withConfig({ token, useCdn: false, perspective: 'published', stega: false }),
-			url.toString()
-		);
-		if (!isValid) {
-			redirect(307, pathname);
+		try {
+			const { isValid, redirectTo } = await validatePreviewUrl(
+				client.withConfig({ token, useCdn: false, perspective: 'published', stega: false }),
+				url.toString()
+			);
+			if (isValid) {
+				await setPreviewCookie(cookies, url, request);
+				destinasjon = tryggSti(redirectTo, url.origin, pathname);
+			}
+		} catch {
+			// Ugyldig token eller Sanity-feil skal ikkje gi 500 i Presentation-iframen.
+			console.error('Førehandsvising kunne ikkje stadfeste preview-hemmeligheita.');
 		}
-		await setPreviewCookie(cookies);
-		redirect(307, tryggSti(redirectTo, url.origin, pathname));
 	}
 
-	// Utan Viewer-token kan utkast ikkje lesast. Eit ugyldig eller ukontrollert secret skal ikkje setje cookie.
-	if (secret) {
-		redirect(307, pathname);
-	}
-
-	// Presentation utan token: vis publisert lokal side, utan å late som utkast er autoriserte.
-	redirect(307, pathname);
+	redirect(307, destinasjon);
 }
