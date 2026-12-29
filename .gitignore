@@ -12,6 +12,7 @@ web/.svelte-kit
 web/build
 web/.vercel
 web/.output
+.vercel
 
 # Studio
 studio/dist
