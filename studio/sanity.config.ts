@@ -4,6 +4,7 @@ import {presentationTool, defineDocuments, defineLocations} from 'sanity/present
 import {visionTool} from '@sanity/vision'
 import {nbNOLocale} from '@sanity/locale-nb-no'
 import {schemaTypes} from './schemas'
+import {demoSideVerdi} from './scripts/demo-side.mjs'
 import {structure} from './structure'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ottu0bcu'
@@ -39,6 +40,10 @@ export default defineConfig({
       resolve: {
         mainDocuments: defineDocuments([
           {route: '/', filter: `_type == "side" && slug.current == "framside"`},
+          {
+            route: '/demo',
+            filter: `_type == "side" && (slug.current == "demo" || _id in ["side-demo", "drafts.side-demo"])`,
+          },
           {route: '/:slug', filter: `_type == "side" && slug.current == $slug`},
         ]),
         locations: {
@@ -69,5 +74,14 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
+    templates: (prev) => [
+      ...prev,
+      {
+        id: 'demo-side',
+        title: 'Demoside: alle seksjonstypar',
+        schemaType: 'side',
+        value: demoSideVerdi,
+      },
+    ],
   },
 })
