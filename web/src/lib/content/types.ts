@@ -13,6 +13,45 @@ export type SiteSettings = {
 	giftUrl: string;
 	privacyUrl: string;
 	volunteerHref: string;
+	orgNr?: string;
+	vipps?: string;
+};
+
+export type NavLenkje = {
+	tekst: string;
+	href: string;
+	knapp?: boolean;
+};
+
+export type Navigasjon = {
+	hovudmeny: NavLenkje[];
+	botnlenkjer: NavLenkje[];
+};
+
+export type Lenkje = {
+	tekst: string;
+	href: string;
+	stil?: 'knapp' | 'beige' | 'rosa' | 'lenkje';
+};
+
+export type BiletRef = {
+	sti?: string;
+	alt?: string;
+	url?: string;
+	bilete?: { asset?: { _ref?: string } };
+};
+
+export type Seksjon = {
+	_key?: string;
+	_type: string;
+	[key: string]: unknown;
+};
+
+export type Side = {
+	_id?: string;
+	tittel: string;
+	slug: string;
+	seksjoner: Seksjon[];
 };
 
 export type Leir = {
@@ -37,4 +76,12 @@ export type Hytte = {
 	namn: string;
 	tekst: string;
 	senger: string;
+};
+
+export type SideData = {
+	leirar: Leir[];
+	hytter: Hytte[];
+	periodar: import('#lib/data/opptatt').OpptattPeriode[];
+	prisar: import('#lib/data/prisar').Prislinje[];
+	settings: SiteSettings;
 };

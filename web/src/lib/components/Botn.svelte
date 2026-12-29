@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { SiteSettings } from '#lib/content/types';
+	import type { NavLenkje, SiteSettings } from '#lib/content/types';
 
-	let { settings }: { settings: SiteSettings } = $props();
+	let { settings, lenkjer }: { settings: SiteSettings; lenkjer: NavLenkje[] } = $props();
 
 	const telefon = $derived(settings.phone.replace(/\s/g, ''));
 </script>
@@ -25,9 +25,9 @@
 				<a href={settings.facebookUrl}>Facebook</a>
 			</div>
 			<div class="botn__kolonne">
-				<a href={settings.volunteerHref}>Bli frivillig</a>
-				<a href={settings.giftUrl}>Gje ei gåve</a>
-				<a href={settings.privacyUrl}>Personvern</a>
+				{#each lenkjer as lenkje}
+					<a href={lenkje.href}>{lenkje.tekst}</a>
+				{/each}
 			</div>
 		</div>
 		<p class="botn__eigar">{settings.owner}</p>

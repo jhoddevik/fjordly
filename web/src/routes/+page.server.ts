@@ -1,6 +1,5 @@
-import { loadLeirar } from '#lib/content/load';
+import { loadSideForRoute } from '#lib/content/page';
 
-export async function load() {
-	const { items, example } = await loadLeirar();
-	return { leirar: items.filter((leir) => leir.framme), example };
+export async function load({ locals }) {
+	return loadSideForRoute('framside', locals.previewEnabled);
 }

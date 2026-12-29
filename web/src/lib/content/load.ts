@@ -1,8 +1,10 @@
 import { getSanityClient } from '#lib/sanity/client';
 import { dummyHytter, dummyLeirar, dummySettings } from '#lib/data/dummy';
+import { dummyNavigasjon } from '#lib/data/navigasjon';
+import { dummySide } from '#lib/data/sider';
 import { opptattePeriodar, type OpptattOmfang, type OpptattPeriode } from '#lib/data/opptatt';
 import { prisar as dummyPrisar, type Prislinje, type Prisnokkel } from '#lib/data/prisar';
-import type { Hytte, Leir, Leirgruppe, SiteSettings } from './types';
+import type { Hytte, Leir, Leirgruppe, Navigasjon, Side, SiteSettings } from './types';
 
 const MANADER = [
 	'januar',
@@ -18,6 +20,20 @@ const MANADER = [
 	'november',
 	'desember'
 ];
+
+const SIDE_QUERY = `*[_type == "side" && slug.current == $slug][0]{
+	_id,
+	tittel,
+	"slug": slug.current,
+	seksjoner[]{
+		...,
+		bilete{sti, alt, "url": bilete.asset->url, bilete},
+		vegar[]{..., bilete{sti, alt, "url": bilete.asset->url, bilete}, lenkje},
+		knappar,
+		knapp,
+		lenkje
+	}
+}`;
 
 function dagManad(fra: string, til: string): { dag: string; manad: string; framsidedato: string; framsidemanad: string } {
 	const fraDag = Number(fra.slice(8));
@@ -35,12 +51,14 @@ function dagManad(fra: string, til: string): { dag: string; manad: string; frams
 	};
 }
 
-export async function loadSiteSettings(): Promise<{ settings: SiteSettings; example: boolean }> {
-	const client = getSanityClient();
+export async function loadSiteSettings(preview = false): Promise<{ settings: SiteSettings; example: boolean }> {
+	const client = getSanityClient(preview);
 	if (!client) return { settings: dummySettings, example: true };
 	try {
-		const data = await client.fetch<Partial<SiteSettings> & { address?: { street?: string; postalCode?: string; city?: string } }>(
-			`*[_type == "siteSettings"][0]{shortName, name, address, phone, email, owner, facebookUrl, giftUrl, privacyUrl, volunteerHref}`
+		const data = await client.fetch<
+			Partial<SiteSettings> & { address?: { street?: string; postalCode?: string; city?: string } }
+		>(
+			`*[_type == "siteSettings"][0]{shortName, name, address, phone, email, owner, facebookUrl, giftUrl, privacyUrl, volunteerHref, orgNr, vipps}`
 		);
 		if (!data?.name) return { settings: dummySettings, example: true };
 		return {
@@ -58,8 +76,41 @@ export async function loadSiteSettings(): Promise<{ settings: SiteSettings; exam
 	}
 }
 
-export async function loadLeirar(): Promise<{ items: Leir[]; example: boolean }> {
-	const client = getSanityClient();
+export async function loadNavigasjon(preview = false): Promise<{ navigasjon: Navigasjon; example: boolean }> {
+	const client = getSanityClient(preview);
+	if (!client) return { navigasjon: dummyNavigasjon, example: true };
+	try {
+		const data = await client.fetch<Navigasjon | null>(
+			`*[_type == "navigasjon"][0]{hovudmeny[]{tekst, href, knapp}, botnlenkjer[]{tekst, href, knapp}}`
+		);
+		if (!data?.hovudmeny?.length) return { navigasjon: dummyNavigasjon, example: true };
+		return {
+			example: false,
+			navigasjon: {
+				hovudmeny: data.hovudmeny,
+				botnlenkjer: data.botnlenkjer?.length ? data.botnlenkjer : dummyNavigasjon.botnlenkjer
+			}
+		};
+	} catch {
+		return { navigasjon: dummyNavigasjon, example: true };
+	}
+}
+
+export async function loadSide(slug: string, preview = false): Promise<{ side: Side | null; example: boolean }> {
+	const fallback = dummySide(slug);
+	const client = getSanityClient(preview);
+	if (!client) return { side: fallback, example: true };
+	try {
+		const data = await client.fetch<Side | null>(SIDE_QUERY, { slug });
+		if (!data?.seksjoner?.length) return { side: fallback, example: Boolean(fallback) };
+		return { side: data, example: false };
+	} catch {
+		return { side: fallback, example: true };
+	}
+}
+
+export async function loadLeirar(preview = false): Promise<{ items: Leir[]; example: boolean }> {
+	const client = getSanityClient(preview);
 	if (!client) return { items: dummyLeirar, example: true };
 	try {
 		const rows = await client.fetch<
@@ -110,8 +161,8 @@ export async function loadLeirar(): Promise<{ items: Leir[]; example: boolean }>
 	}
 }
 
-export async function loadHytter(): Promise<{ items: Hytte[]; example: boolean }> {
-	const client = getSanityClient();
+export async function loadHytter(preview = false): Promise<{ items: Hytte[]; example: boolean }> {
+	const client = getSanityClient(preview);
 	if (!client) return { items: dummyHytter, example: true };
 	try {
 		const rows = await client.fetch<Array<{ _id: string; namn?: string; tekst?: string; senger?: string }>>(
@@ -124,7 +175,7 @@ export async function loadHytter(): Promise<{ items: Hytte[]; example: boolean }
 				id: row._id,
 				namn: row.namn || 'Hytte',
 				tekst: row.tekst || '',
-				senger: row.senger?.trim() || '[TAL SENGER]'
+				senger: '[TAL SENGER]'
 			}))
 		};
 	} catch {
@@ -132,8 +183,8 @@ export async function loadHytter(): Promise<{ items: Hytte[]; example: boolean }
 	}
 }
 
-export async function loadOpptatt(): Promise<{ items: OpptattPeriode[]; example: boolean }> {
-	const client = getSanityClient();
+export async function loadOpptatt(preview = false): Promise<{ items: OpptattPeriode[]; example: boolean }> {
+	const client = getSanityClient(preview);
 	if (!client) return { items: opptattePeriodar, example: true };
 	try {
 		const rows = await client.fetch<Array<{ fra?: string; til?: string; gjeld?: OpptattOmfang; merknad?: string }>>(
@@ -156,8 +207,8 @@ export async function loadOpptatt(): Promise<{ items: OpptattPeriode[]; example:
 	}
 }
 
-export async function loadPrisar(): Promise<{ items: Prislinje[]; example: boolean }> {
-	const client = getSanityClient();
+export async function loadPrisar(preview = false): Promise<{ items: Prislinje[]; example: boolean }> {
+	const client = getSanityClient(preview);
 	if (!client) return { items: dummyPrisar, example: true };
 	try {
 		const data = await client.fetch<{ hus?: number | null; seng?: number | null; mat?: number | null; vask?: number | null }>(
@@ -172,4 +223,30 @@ export async function loadPrisar(): Promise<{ items: Prislinje[]; example: boole
 	} catch {
 		return { items: dummyPrisar, example: true };
 	}
+}
+
+export async function loadSideramme(preview = false) {
+	const [settings, navigasjon, leirar, hytter, opptatt, prisar] = await Promise.all([
+		loadSiteSettings(preview),
+		loadNavigasjon(preview),
+		loadLeirar(preview),
+		loadHytter(preview),
+		loadOpptatt(preview),
+		loadPrisar(preview)
+	]);
+	return {
+		settings: settings.settings,
+		navigasjon: navigasjon.navigasjon,
+		leirar: leirar.items,
+		hytter: hytter.items,
+		periodar: opptatt.items,
+		prisar: prisar.items,
+		example:
+			settings.example ||
+			navigasjon.example ||
+			leirar.example ||
+			hytter.example ||
+			opptatt.example ||
+			prisar.example
+	};
 }

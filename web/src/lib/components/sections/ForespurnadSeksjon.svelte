@@ -2,7 +2,10 @@
 	import { page } from '$app/state';
 	import Felt from '#lib/components/Felt.svelte';
 	import Valgruppe from '#lib/components/Valgruppe.svelte';
+	import type { Seksjon, SiteSettings } from '#lib/content/types';
 	import type { Leigeval } from '#lib/data/opptatt';
+
+	let { seksjon, settings }: { seksjon: Seksjon; settings: SiteSettings } = $props();
 
 	const typar = ['Konfirmasjon', 'Minnesamvær', 'Anna selskap', 'Leir eller gruppetur', 'Kurs eller møte'];
 	const nattval = ['Ja', 'Nei', 'Nokre av oss'];
@@ -33,6 +36,7 @@
 	let sender = $state(false);
 
 	const talPersonar = $derived(Number.parseInt(tal, 10) || 0);
+	const telefonLenkje = $derived(settings.phone.replace(/\s/g, ''));
 
 	const rom = $derived.by(() => {
 		let tekst = 'Skriv kor mange de blir, så ser du kva rom som passar.';
@@ -93,23 +97,19 @@
 			lagra = Boolean(data.stored);
 			sendt = true;
 		} catch {
-			feil = 'Førespurnaden vart ikkje send. Ring 57 85 32 25.';
+			feil = `Førespurnaden vart ikkje send. Ring ${settings.phone}.`;
 		} finally {
 			sender = false;
 		}
 	}
 </script>
 
-<svelte:head>
-	<title>Send førespurnad</title>
-</svelte:head>
-
 <div class="ramme skjema-side">
 	{#if sendt}
 		<div class="takk">
 			<img src="/bilete/hjarte-or.png" alt="" />
 			<h1 class="f-tittel">Takk, vi har fått førespurnaden</h1>
-			<p>Vi tek kontakt med ledig dato, forslag og pris. Hastar det, ring 57 85 32 25.</p>
+			<p>Vi tek kontakt med ledig dato, forslag og pris. Hastar det, ring {settings.phone}.</p>
 			<p>Dette er ikkje ei stadfesting av ledig plass, og det er ikkje teke imot betaling.</p>
 			{#if !lagra}
 				<p>Førespurnaden er motteken. Fjordly tek kontakt.</p>
@@ -120,9 +120,12 @@
 		<div class="skjema-oppsett">
 			<form class="skjema" onsubmit={send}>
 				<div class="skjema__intro">
-					<h1 class="f-tittel">Send førespurnad</h1>
-					<p>Fortel litt om planane, så får du eit tilbod frå oss. Du bind deg ikkje til noko.</p>
-					<p>Fjordly stadfestar kvar førespurnad. Skjemaet lovar ikkje ledig plass og tek ikkje imot betaling.</p>
+					<h1 class="f-tittel">{seksjon.tittel || 'Send førespurnad'}</h1>
+					<p>{seksjon.ingress || 'Fortel litt om planane, så får du eit tilbod frå oss. Du bind deg ikkje til noko.'}</p>
+					<p>
+						{seksjon.regel ||
+							'Fjordly stadfestar kvar førespurnad. Skjemaet lovar ikkje ledig plass og tek ikkje imot betaling.'}
+					</p>
 				</div>
 				<section>
 					<h2 class="f-h3">Kva gjeld det?</h2>
@@ -178,8 +181,8 @@
 				</div>
 				<div class="kontaktblokk">
 					<p>Vil du heller snakke med nokon?</p>
-					<a class="kontaktblokk__telefon" href="tel:+4757853225">57 85 32 25</a>
-					<a href="mailto:fjordly@normisjon.no">fjordly@normisjon.no</a>
+					<a class="kontaktblokk__telefon" href="tel:+47{telefonLenkje}">{settings.phone}</a>
+					<a href="mailto:{settings.email}">{settings.email}</a>
 				</div>
 			</aside>
 		</div>

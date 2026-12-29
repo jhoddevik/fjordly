@@ -11,7 +11,14 @@ export const variables = defineEnvVars({
 		public: true,
 		schema: (value: string | undefined) => value || 'production'
 	},
+	PUBLIC_SANITY_STUDIO_URL: {
+		public: true,
+		schema: (value: string | undefined) => value || 'http://localhost:3333'
+	},
 	SANITY_API_TOKEN: {
+		schema: optionalString
+	},
+	SANITY_VIEWER_TOKEN: {
 		schema: optionalString
 	}
 });

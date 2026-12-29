@@ -12,7 +12,9 @@ export const dummySettings: SiteSettings = {
 	facebookUrl: 'https://www.facebook.com/Fjordlyungdomssenter',
 	giftUrl: 'https://normisjon.profundo.no/gi_normisjonsof',
 	privacyUrl: 'https://www.normisjon.no/personvern/',
-	volunteerHref: 'mailto:fjordly@normisjon.no'
+	volunteerHref: 'mailto:fjordly@normisjon.no',
+	orgNr: '929 735 587',
+	vipps: '506518'
 };
 
 export const dummyLeirar: Leir[] = [

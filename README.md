@@ -1,11 +1,13 @@
 # Fjordly
 
-Prototype av nettstaden og Sanity CMS for Fjordly Ungdomssenter.
+Første lokale versjon av nettstaden og Sanity CMS for Fjordly Ungdomssenter.
 
 - `web/` — SvelteKit-sida
 - `studio/` — Sanity Studio for prosjekt `ottu0bcu`, dataset `production`
 
 Heile den offentlege sida er på nynorsk. Acta-leirar blir viste her og lenkjer til pameldinger.no. Førespurnaden lovar ikkje ledig plass og tek ikkje imot betaling.
+
+Sider, seksjonar og meny kjem frå Sanity. Redaktøren kan leggje til, fjerne og flytte kjende seksjonstypar. Nye typar kjem i koden først.
 
 ## Køyre lokalt
 
@@ -13,16 +15,27 @@ Heile den offentlege sida er på nynorsk. Acta-leirar blir viste her og lenkjer 
 npm run install:all
 cp web/.env.example web/.env
 cp studio/.env.example studio/.env
+```
+
+Sida:
+
+```bash
 npm run dev
 ```
 
-Sida køyrer på http://localhost:5173. Når Sanity er tomt eller ikkje kan lesast, viser sida dømeinnhald som er merkt som døme.
-
-Studio:
+Studio, i eit eige vindauge:
 
 ```bash
 npm run dev:studio
 ```
+
+- Sida: http://localhost:5173
+- Studio: http://localhost:3333
+- Presentation i studioet peikar på http://localhost:5173
+
+Første gong må `localhost:3333` og `localhost:5173` vere tillatne originar i Sanity-prosjektet `ottu0bcu`.
+
+Når Sanity ikkje har sider enno, viser sida dømeinnhald som er merkt som døme.
 
 ## Sanity
 
@@ -30,17 +43,20 @@ Fjordly brukar prosjekt `ottu0bcu` og dataset `production`. Holmely-prosjektet `
 
 Opptatte periodar og prisar er eigne dokumenttypar. Prisfelt som står tomme blir viste som `[PRIS]`. Sengetal som ikkje er stadfesta står som `[TAL SENGER]`.
 
-Skriving krev `SANITY_API_TOKEN`. Token skal ikkje inn i git.
+Skriving krev `SANITY_API_TOKEN`. Utkastvising krev `SANITY_VIEWER_TOKEN` med Viewer-rettar. Token skal ikkje inn i git, og Viewer-token skal berre liggje på tenaren.
 
 ```bash
 SANITY_API_TOKEN=... node studio/scripts/seed-dummy.mjs
 ```
 
-Utan token viser sida dømeinnhald frå kodebasen.
+Utan Viewer-token viser Presentation publisert lokal side. Utkast blir ikkje lesne.
+
+Romplanen frå juni 2022 kan liggje som utkast i Sanity. Sida viser `[TAL SENGER]` til tala er stadfesta.
 
 ## Det som framleis er døme
 
 - Leirdatoar, kalenderperiodar, prisar og sengetal
+- Sidetekst frå designfila
 - Bileta er skjermbilete til utvikling
 - Logoen må godkjennast av Normisjon
 - Kalenderen viser ikkje alle bookingar
