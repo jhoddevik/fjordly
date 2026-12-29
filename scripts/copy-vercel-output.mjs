@@ -13,5 +13,5 @@ if (!existsSync(source)) {
 
 rmSync(dest, { recursive: true, force: true });
 mkdirSync('.vercel', { recursive: true });
-cpSync(source, dest, { recursive: true });
+cpSync(source, dest, { recursive: true, verbatimSymlinks: true });
 console.log(`Copied ${source} to ${dest}`);
