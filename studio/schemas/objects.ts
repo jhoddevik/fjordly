@@ -1,4 +1,12 @@
 import {defineField, defineType} from 'sanity'
+import {tryggLenkje} from '../../shared/trygg-lenkje.mjs'
+
+const LENKJE_FEIL = 'Adressa må vere https, http, mailto, tel eller ein sti som startar med /.'
+
+function sjekkLenkje(value: unknown) {
+  if (value === undefined || value === null || value === '') return true
+  return tryggLenkje(String(value)) ? true : LENKJE_FEIL
+}
 
 export const lenkje = defineType({
   name: 'lenkje',
@@ -6,7 +14,12 @@ export const lenkje = defineType({
   type: 'object',
   fields: [
     defineField({name: 'tekst', title: 'Tekst', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'href', title: 'Adresse', type: 'string', validation: (Rule) => Rule.required()}),
+    defineField({
+      name: 'href',
+      title: 'Adresse',
+      type: 'string',
+      validation: (Rule) => Rule.required().custom(sjekkLenkje),
+    }),
     defineField({
       name: 'stil',
       title: 'Stil',
@@ -55,7 +68,12 @@ export const navigasjonLenkje = defineType({
   type: 'object',
   fields: [
     defineField({name: 'tekst', title: 'Tekst', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'href', title: 'Adresse', type: 'string', validation: (Rule) => Rule.required()}),
+    defineField({
+      name: 'href',
+      title: 'Adresse',
+      type: 'string',
+      validation: (Rule) => Rule.required().custom(sjekkLenkje),
+    }),
     defineField({
       name: 'knapp',
       title: 'Vis som knapp',

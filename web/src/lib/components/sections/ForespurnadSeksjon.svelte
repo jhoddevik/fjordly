@@ -5,6 +5,7 @@
 	import Valgruppe from '#lib/components/Valgruppe.svelte';
 	import type { Seksjon, SiteSettings } from '#lib/content/types';
 	import type { Leigeval } from '#lib/data/opptatt';
+	import { tryggLenkje } from '#lib/tryggLenkje';
 
 	let { seksjon, settings }: { seksjon: Seksjon; settings: SiteSettings } = $props();
 
@@ -39,6 +40,8 @@
 	const talPersonar = $derived(Number.parseInt(tal, 10) || 0);
 	const telefonLenkje = $derived(stegaClean(settings.phone || '').replace(/\s/g, ''));
 	const epostLenkje = $derived(stegaClean(settings.email || ''));
+	const telefonHref = $derived(telefonLenkje ? tryggLenkje(`tel:+47${telefonLenkje}`) : null);
+	const epostHref = $derived(epostLenkje ? tryggLenkje(`mailto:${epostLenkje}`) : null);
 
 	const rom = $derived.by(() => {
 		let tekst = 'Skriv kor mange de blir, så ser du kva rom som passar.';
@@ -183,11 +186,11 @@
 				</div>
 				<div class="kontaktblokk">
 					<p>Vil du heller snakke med nokon?</p>
-					{#if settings.phone}
-						<a class="kontaktblokk__telefon" href="tel:+47{telefonLenkje}">{settings.phone}</a>
+					{#if settings.phone && telefonHref}
+						<a class="kontaktblokk__telefon" href={telefonHref}>{settings.phone}</a>
 					{/if}
-					{#if settings.email}
-						<a href="mailto:{epostLenkje}">{settings.email}</a>
+					{#if settings.email && epostHref}
+						<a href={epostHref}>{settings.email}</a>
 					{/if}
 				</div>
 			</aside>

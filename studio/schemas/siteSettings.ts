@@ -1,4 +1,12 @@
 import {defineField, defineType} from 'sanity'
+import {tryggLenkje} from '../../shared/trygg-lenkje.mjs'
+
+const LENKJE_FEIL = 'Adressa må vere https, http, mailto, tel eller ein sti som startar med /.'
+
+function sjekkLenkje(value: unknown) {
+  if (value === undefined || value === null || value === '') return true
+  return tryggLenkje(String(value)) ? true : LENKJE_FEIL
+}
 
 export default defineType({
   name: 'siteSettings',
@@ -39,11 +47,35 @@ export default defineType({
       group: 'kontakt',
     }),
     defineField({name: 'email', title: 'E-post', type: 'string', group: 'kontakt'}),
-    defineField({name: 'facebookUrl', title: 'Facebook', type: 'url', group: 'kontakt'}),
-    defineField({name: 'giftUrl', title: 'Gåve', type: 'url', group: 'kontakt'}),
+    defineField({
+      name: 'facebookUrl',
+      title: 'Facebook',
+      type: 'url',
+      group: 'kontakt',
+      validation: (Rule) => Rule.custom(sjekkLenkje),
+    }),
+    defineField({
+      name: 'giftUrl',
+      title: 'Gåve',
+      type: 'url',
+      group: 'kontakt',
+      validation: (Rule) => Rule.custom(sjekkLenkje),
+    }),
     defineField({name: 'vipps', title: 'Vipps for gåve', type: 'string', group: 'kontakt'}),
-    defineField({name: 'privacyUrl', title: 'Personvern', type: 'url', group: 'kontakt'}),
-    defineField({name: 'volunteerHref', title: 'Bli frivillig', type: 'string', group: 'kontakt'}),
+    defineField({
+      name: 'privacyUrl',
+      title: 'Personvern',
+      type: 'url',
+      group: 'kontakt',
+      validation: (Rule) => Rule.custom(sjekkLenkje),
+    }),
+    defineField({
+      name: 'volunteerHref',
+      title: 'Bli frivillig',
+      type: 'string',
+      group: 'kontakt',
+      validation: (Rule) => Rule.custom(sjekkLenkje),
+    }),
     defineField({
       name: 'tilkomst',
       title: 'Tilkomst',

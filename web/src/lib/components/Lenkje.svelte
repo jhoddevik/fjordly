@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { stegaClean } from '@sanity/client/stega';
 	import type { Lenkje } from '#lib/content/types';
+	import { tryggLenkje } from '#lib/tryggLenkje';
 
 	let { lenkje }: { lenkje?: Lenkje | null } = $props();
 
 	const stil = $derived(stegaClean(lenkje?.stil || 'knapp'));
-	const href = $derived(stegaClean(lenkje?.href || ''));
+	const href = $derived(tryggLenkje(lenkje?.href));
 </script>
 
 {#if href && lenkje?.tekst}

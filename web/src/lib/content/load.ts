@@ -1,5 +1,6 @@
 import { getSanityClient } from '#lib/sanity/client';
 import { reinStyreverdiar } from '#lib/sanity/stega';
+import { tryggLenkje } from '#lib/tryggLenkje';
 import { dummyHytter, dummyLeirar, dummySettings } from '#lib/data/dummy';
 import { dummyNavigasjon } from '#lib/data/navigasjon';
 import { dummySide } from '#lib/data/sider';
@@ -72,7 +73,11 @@ export async function loadSiteSettings(preview = false): Promise<{ settings: Sit
 				postalCode: rein.address?.postalCode || dummySettings.postalCode,
 				city: rein.address?.city || dummySettings.city,
 				phone: rein.phone || dummySettings.phone,
-				email: rein.email || dummySettings.email
+				email: rein.email || dummySettings.email,
+				facebookUrl: rein.facebookUrl ? tryggLenkje(rein.facebookUrl) || '' : dummySettings.facebookUrl,
+				giftUrl: rein.giftUrl ? tryggLenkje(rein.giftUrl) || '' : dummySettings.giftUrl,
+				privacyUrl: rein.privacyUrl ? tryggLenkje(rein.privacyUrl) || '' : dummySettings.privacyUrl,
+				volunteerHref: rein.volunteerHref ? tryggLenkje(rein.volunteerHref) || '' : dummySettings.volunteerHref
 			}
 		};
 	} catch {
@@ -93,8 +98,11 @@ export async function loadNavigasjon(preview = false): Promise<{ navigasjon: Nav
 		return {
 			example: footerFallback,
 			navigasjon: {
-				hovudmeny: rein.hovudmeny,
-				botnlenkjer: footerFallback ? dummyNavigasjon.botnlenkjer : rein.botnlenkjer
+				hovudmeny: rein.hovudmeny.map((lenkje) => ({ ...lenkje, href: tryggLenkje(lenkje.href) || '' })),
+				botnlenkjer: (footerFallback ? dummyNavigasjon.botnlenkjer : rein.botnlenkjer).map((lenkje) => ({
+					...lenkje,
+					href: tryggLenkje(lenkje.href) || ''
+				}))
 			}
 		};
 	} catch {
@@ -154,7 +162,7 @@ export async function loadLeirar(preview = false): Promise<{ items: Leir[]; exam
 					dag: row.datoTekst || dato.dag,
 					manad: row.manadTekst || dato.manad,
 					kven: row.kven || '',
-					url: row.externalRegistrationUrl || 'https://actasof.pameldinger.no/nb',
+					url: tryggLenkje(row.externalRegistrationUrl) || tryggLenkje('https://actasof.pameldinger.no/nb') || '',
 					knapp: row.knapp || 'Meld på',
 					framsidedato: row.datoTekst || dato.framsidedato,
 					framsidemanad: row.manadTekst || dato.framsidemanad,

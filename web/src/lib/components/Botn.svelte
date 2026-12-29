@@ -1,12 +1,19 @@
 <script lang="ts">
 	import { stegaClean } from '@sanity/client/stega';
 	import type { NavLenkje, SiteSettings } from '#lib/content/types';
+	import { tryggLenkje } from '#lib/tryggLenkje';
 
 	let { settings, lenkjer }: { settings: SiteSettings; lenkjer: NavLenkje[] } = $props();
 
 	const telefon = $derived(stegaClean(settings.phone || '').replace(/\s/g, ''));
 	const epost = $derived(stegaClean(settings.email || ''));
-	const facebook = $derived(stegaClean(settings.facebookUrl || ''));
+	const telefonHref = $derived(telefon ? tryggLenkje(`tel:+47${telefon}`) : null);
+	const epostHref = $derived(epost ? tryggLenkje(`mailto:${epost}`) : null);
+	const facebook = $derived(tryggLenkje(settings.facebookUrl));
+
+	function hrefAv(lenkje: NavLenkje): string | null {
+		return tryggLenkje(lenkje.href);
+	}
 </script>
 
 <footer class="botn f-mork">
@@ -23,13 +30,15 @@
 				<span>{settings.street}<br />{settings.postalCode} {settings.city}</span>
 			</div>
 			<div class="botn__kolonne">
-				{#if settings.phone}<a href="tel:+47{telefon}">{settings.phone}</a>{/if}
-				{#if settings.email}<a href="mailto:{epost}">{settings.email}</a>{/if}
-				{#if settings.facebookUrl}<a href={facebook}>Facebook</a>{/if}
+				{#if settings.phone && telefonHref}<a href={telefonHref}>{settings.phone}</a>{/if}
+				{#if settings.email && epostHref}<a href={epostHref}>{settings.email}</a>{/if}
+				{#if facebook}<a href={facebook}>Facebook</a>{/if}
 			</div>
 			<div class="botn__kolonne">
 				{#each lenkjer as lenkje}
-					<a href={stegaClean(lenkje.href)}>{lenkje.tekst}</a>
+					{#if hrefAv(lenkje)}
+						<a href={hrefAv(lenkje)}>{lenkje.tekst}</a>
+					{/if}
 				{/each}
 			</div>
 		</div>
