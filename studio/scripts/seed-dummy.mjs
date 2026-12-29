@@ -185,7 +185,7 @@ const docs = [
       },
       {
         _key: 'neste',
-        _type: 'seksjonNeste',
+        _type: 'seksjonLeirliste',
         tittel: 'Neste på Fjordly',
         knapp: knapp('Alle leirar og arrangement', '/leirar', 'rosa'),
       },
@@ -230,7 +230,7 @@ const docs = [
       {
         _key: 'liste',
         _type: 'seksjonLeirliste',
-        tittel: 'Kven skal på leir?',
+        tittel: 'Kommande arrangement',
         fotnote: 'Du kan alltid vere med som vaksenfølgje. Vi har gjerne bruk for ei hand på kjøkenet eller i leirlaget òg.',
       },
       {
@@ -577,8 +577,8 @@ if (force) {
   await client.createOrReplace(demoUtkast)
   console.log(
     demoDraft || demoPublisert
-      ? 'Fylte tomt demoside-utkast drafts.side-demo med alle 19 seksjonstypane.'
-      : 'Skreiv demoside som utkast drafts.side-demo med alle 19 seksjonstypane.',
+      ? 'Fylte tomt demoside-utkast drafts.side-demo med alle 18 seksjonstypane.'
+      : 'Skreiv demoside som utkast drafts.side-demo med alle 18 seksjonstypane.',
   )
 }
 

@@ -39,13 +39,13 @@ export const seksjonHero = defineType({
 
 export const seksjonVegar = defineType({
   name: 'seksjonVegar',
-  title: 'Vegkort',
+  title: 'Biletkort',
   type: 'object',
   fields: [
     defineField({name: 'tittel', title: 'Tittel', type: 'string'}),
     defineField({
       name: 'vegar',
-      title: 'Vegar',
+      title: 'Kort',
       type: 'array',
       of: [
         defineArrayMember({
@@ -78,15 +78,18 @@ export const seksjonVegar = defineType({
   preview: {
     select: {title: 'tittel'},
     prepare({title}) {
-      return {title: title || 'Vegkort', subtitle: 'Vegkort'}
+      return {title: title || 'Biletkort', subtitle: 'Biletkort'}
     },
   },
 })
 
 export const seksjonNeste = defineType({
   name: 'seksjonNeste',
-  title: 'Nesteliste',
+  title: 'Arrangement (gammal)',
   type: 'object',
+  deprecated: {
+    reason: 'Bruk Arrangement. Denne typen blir berre vist på sider som allereie har han.',
+  },
   fields: [
     defineField({name: 'tittel', title: 'Tittel', type: 'string', initialValue: 'Neste på Fjordly'}),
     defineField({name: 'knapp', title: 'Knapp', type: 'lenkje'}),
@@ -94,14 +97,14 @@ export const seksjonNeste = defineType({
   preview: {
     select: {title: 'tittel'},
     prepare({title}) {
-      return {title: title || 'Neste på Fjordly', subtitle: 'Nesteliste'}
+      return {title: title || 'Neste på Fjordly', subtitle: 'Arrangement'}
     },
   },
 })
 
 export const seksjonHolme = defineType({
   name: 'seksjonHolme',
-  title: 'Holme',
+  title: 'Bilete og tekst',
   type: 'object',
   fields: [
     defineField({name: 'tittel', title: 'Tittel', type: 'string'}),
@@ -111,14 +114,14 @@ export const seksjonHolme = defineType({
   preview: {
     select: {title: 'tittel'},
     prepare({title}) {
-      return {title: title || 'Holme', subtitle: 'Holme'}
+      return {title: title || 'Bilete og tekst', subtitle: 'Bilete og tekst'}
     },
   },
 })
 
 export const seksjonBand = defineType({
   name: 'seksjonBand',
-  title: 'Band',
+  title: 'Fargeband',
   type: 'object',
   fields: [
     defineField({
@@ -155,40 +158,46 @@ export const seksjonBand = defineType({
   preview: {
     select: {title: 'tittel'},
     prepare({title}) {
-      return {title: title || 'Band', subtitle: 'Band'}
+      return {title: title || 'Fargeband', subtitle: 'Fargeband'}
     },
   },
 })
 
 export const seksjonLeirliste = defineType({
   name: 'seksjonLeirliste',
-  title: 'Leirliste',
+  title: 'Arrangement',
   type: 'object',
   fields: [
-    defineField({name: 'tittel', title: 'Tittel', type: 'string', initialValue: 'Kven skal på leir?'}),
+    defineField({name: 'tittel', title: 'Tittel', type: 'string', initialValue: 'Kommande arrangement'}),
     defineField({name: 'fotnote', title: 'Fotnote', type: 'text', rows: 3}),
+    defineField({name: 'knapp', title: 'Knapp', type: 'lenkje'}),
   ],
   preview: {
     select: {title: 'tittel'},
     prepare({title}) {
-      return {title: title || 'Leirliste', subtitle: 'Leirliste med filter'}
+      return {title: title || 'Arrangement', subtitle: 'Arrangement'}
     },
   },
 })
 
 export const seksjonTekstRad = defineType({
   name: 'seksjonTekstRad',
-  title: 'Tekst og knapp',
+  title: 'Tittel og tekst',
   type: 'object',
   fields: [
     defineField({name: 'tittel', title: 'Tittel', type: 'string'}),
-    defineField({name: 'tekst', title: 'Tekst', type: 'text', rows: 3}),
-    defineField({name: 'knapp', title: 'Knapp', type: 'lenkje'}),
+    defineField({name: 'tekst', title: 'Tekst', type: 'text', rows: 4}),
+    defineField({
+      name: 'knapp',
+      title: 'Knapp',
+      type: 'lenkje',
+      description: 'Valfri. Lat feltet stå tomt når seksjonen berre skal ha tittel og tekst.',
+    }),
   ],
   preview: {
     select: {title: 'tittel'},
     prepare({title}) {
-      return {title: title || 'Tekst og knapp', subtitle: 'Tekst og knapp'}
+      return {title: title || 'Tittel og tekst', subtitle: 'Tittel og tekst'}
     },
   },
 })
@@ -239,7 +248,7 @@ export const seksjonBilete = defineType({
 
 export const seksjonMatval = defineType({
   name: 'seksjonMatval',
-  title: 'Matval',
+  title: 'Tekstkolonnar',
   type: 'object',
   fields: [
     defineField({name: 'tittel', title: 'Tittel', type: 'string'}),
@@ -263,7 +272,7 @@ export const seksjonMatval = defineType({
   preview: {
     select: {title: 'tittel'},
     prepare({title}) {
-      return {title: title || 'Matval', subtitle: 'Matval'}
+      return {title: title || 'Tekstkolonnar', subtitle: 'Tekstkolonnar'}
     },
   },
 })
@@ -301,7 +310,7 @@ export const seksjonVite = defineType({
 
 export const seksjonSelskapTopp = defineType({
   name: 'seksjonSelskapTopp',
-  title: 'Selskapstopp',
+  title: 'Sidetopp',
   type: 'object',
   fields: [
     defineField({name: 'tittel', title: 'Tittel', type: 'string'}),
@@ -311,14 +320,14 @@ export const seksjonSelskapTopp = defineType({
   preview: {
     select: {title: 'tittel'},
     prepare({title}) {
-      return {title: title || 'Selskapstopp', subtitle: 'Selskapstopp'}
+      return {title: title || 'Sidetopp', subtitle: 'Sidetopp'}
     },
   },
 })
 
 export const seksjonTodelt = defineType({
   name: 'seksjonTodelt',
-  title: 'Todelt',
+  title: 'To kolonnar',
   type: 'object',
   fields: [
     defineField({
@@ -343,7 +352,7 @@ export const seksjonTodelt = defineType({
   ],
   preview: {
     prepare() {
-      return {title: 'Todelt', subtitle: 'Todelt'}
+      return {title: 'To kolonnar', subtitle: 'To kolonnar'}
     },
   },
 })
@@ -388,7 +397,7 @@ export const seksjonKapasitet = defineType({
 
 export const seksjonMatband = defineType({
   name: 'seksjonMatband',
-  title: 'Matband',
+  title: 'Tekst med bilete',
   type: 'object',
   fields: [
     defineField({name: 'tittel', title: 'Tittel', type: 'string'}),
@@ -398,7 +407,7 @@ export const seksjonMatband = defineType({
   preview: {
     select: {title: 'tittel'},
     prepare({title}) {
-      return {title: title || 'Matband', subtitle: 'Matband'}
+      return {title: title || 'Tekst med bilete', subtitle: 'Tekst med bilete'}
     },
   },
 })
@@ -502,7 +511,6 @@ export const seksjonForespurnad = defineType({
 export const seksjonTypar = [
   {type: 'seksjonHero'},
   {type: 'seksjonVegar'},
-  {type: 'seksjonNeste'},
   {type: 'seksjonHolme'},
   {type: 'seksjonBand'},
   {type: 'seksjonLeirliste'},

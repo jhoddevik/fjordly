@@ -1,5 +1,5 @@
 /**
- * Demoside med alle 19 seksjonstypane.
+ * Demoside med alle 18 seksjonstypane.
  * Blir skriven som utkast drafts.side-demo. Ikkje publisert, ikkje i menyen.
  */
 const bilete = (sti, alt) => ({_type: 'biletRef', sti, alt})
@@ -25,11 +25,11 @@ export const demoSideVerdi = {
     {
       _key: 'vegar',
       _type: 'seksjonVegar',
-      tittel: 'Døme: Vegkort',
+      tittel: 'Døme: Biletkort',
       vegar: [
         {
           _key: 'leir',
-          tittel: 'Døme på vegkort',
+          tittel: 'Døme på biletkort',
           tekst: 'Kort med bilete, tittel, tekst og tekstlenkje. Avrunda hjørne nede til høgre.',
           lenkje: knapp('Sjå leirar og arrangement', '/leirar', 'lenkje'),
           bilete: bilete('/bilete/vinter.jpg', 'Dømebilete: vinterdag ved badebrygga'),
@@ -37,7 +37,7 @@ export const demoSideVerdi = {
         },
         {
           _key: 'overnatting',
-          tittel: 'Døme på vegkort',
+          tittel: 'Døme på biletkort',
           tekst: 'Sengetalet er [TAL SENGER]. Dette kortet har rette hjørne.',
           lenkje: knapp('Sjå hyttene', '/overnatting', 'lenkje'),
           bilete: bilete('/bilete/hytter.jpg', 'Dømebilete: hyttene på Fjordly'),
@@ -45,7 +45,7 @@ export const demoSideVerdi = {
         },
         {
           _key: 'selskap',
-          tittel: 'Døme på vegkort',
+          tittel: 'Døme på biletkort',
           tekst: 'Dette kortet har avrunda hjørne nede til venstre.',
           lenkje: knapp('Sjå lokala', '/selskap', 'lenkje'),
           bilete: bilete('/bilete/dekka.jpg', 'Dømebilete: dekte langbord'),
@@ -54,17 +54,11 @@ export const demoSideVerdi = {
       ],
     },
     {
-      _key: 'neste',
-      _type: 'seksjonNeste',
-      tittel: 'Døme: Nesteliste',
-      knapp: knapp('Alle leirar og arrangement', '/leirar', 'rosa'),
-    },
-    {
       _key: 'holme',
       _type: 'seksjonHolme',
-      tittel: 'Døme: Holme',
+      tittel: 'Døme: Bilete og tekst',
       avsnitt: [
-        'Holme-seksjonen har bilete til venstre og tittel med avsnitt til høgre.',
+        'Biletet ligg til venstre, med tittel og avsnitt til høgre.',
         'Teksten her er døme, ikkje stadfesta sidetekst.',
       ],
       bilete: bilete('/bilete/holme.jpg', 'Dømebilete: flyfoto av holmen'),
@@ -73,22 +67,22 @@ export const demoSideVerdi = {
       _key: 'band',
       _type: 'seksjonBand',
       farge: 'oransje',
-      tittel: 'Døme: Band',
-      tekst: 'Bandet kan vere oransje, rosa eller kvitt, med symbol for hjarte, folk eller ingen.',
+      tittel: 'Døme: Fargeband',
+      tekst: 'Fargebandet kan vere oransje, rosa eller kvitt, med symbol for hjarte, folk eller ingen.',
       knappar: knappar(knapp('Sjå overnatting', '/overnatting'), knapp('Send førespurnad', '/forespurnad', 'beige')),
       symbol: 'hjarte',
     },
     {
       _key: 'leirliste',
       _type: 'seksjonLeirliste',
-      tittel: 'Døme: Leirliste',
-      fotnote: 'Leirlista hentar arrangement frå eigne dokument. Datoane er døme.',
+      tittel: 'Døme: Arrangement',
+      fotnote: 'Lista hentar arrangement frå eigne dokument. Datoane er døme.',
     },
     {
       _key: 'tekstrad',
       _type: 'seksjonTekstRad',
-      tittel: 'Døme: Tekst og knapp',
-      tekst: 'Kort tekst ved sida av ein knapp. Brukast når sida treng ei enkel oppmoding.',
+      tittel: 'Døme: Tittel og tekst',
+      tekst: 'Ein generell seksjon med tittel og tekst. Knappen er valfri.',
       knapp: knapp('Sjå overnatting', '/overnatting'),
     },
     {
@@ -107,7 +101,7 @@ export const demoSideVerdi = {
     {
       _key: 'matval',
       _type: 'seksjonMatval',
-      tittel: 'Døme: Matval',
+      tittel: 'Døme: Tekstkolonnar',
       val: [
         {_key: 'vi', tittel: 'Dømeval A', tekst: 'Kort tekst under tittelen i første kolonne.'},
         {_key: 'de', tittel: 'Dømeval B', tekst: 'Kort tekst under tittelen i andre kolonne.'},
@@ -143,8 +137,8 @@ export const demoSideVerdi = {
     {
       _key: 'selskapstopp',
       _type: 'seksjonSelskapTopp',
-      tittel: 'Døme: Selskapstopp',
-      tekst: 'Selskapstoppen har stor tittel, kort tekst og ein knapp.',
+      tittel: 'Døme: Sidetopp',
+      tekst: 'Sidetoppen har stor tittel, kort tekst og ein knapp.',
       knapp: knapp('Sjå ledige datoar', '/ledige-datoar'),
     },
     {
@@ -154,14 +148,14 @@ export const demoSideVerdi = {
         {
           _key: 'venstre',
           symbolSti: '/bilete/blome-bu.png',
-          tittel: 'Døme: Todelt',
+          tittel: 'Døme: To kolonnar',
           avsnitt: ['Venstre del har symbol, tittel, avsnitt og tekstlenkje.', 'Dette er dømetekst.'],
           lenkje: knapp('Send førespurnad', '/forespurnad', 'lenkje'),
         },
         {
           _key: 'hogre',
           symbolSti: '/bilete/hjarte-bu.png',
-          tittel: 'Døme: Todelt, del to',
+          tittel: 'Døme: To kolonnar, del to',
           avsnitt: ['Høgre del har same oppsett.', 'Dette er dømetekst.'],
           lenkje: knapp('Sjå lokala', '/selskap', 'lenkje'),
         },
@@ -181,8 +175,8 @@ export const demoSideVerdi = {
     {
       _key: 'matband',
       _type: 'seksjonMatband',
-      tittel: 'Døme: Matband',
-      avsnitt: ['Matbandet har tekst til venstre og bilete til høgre.', 'Dette er dømetekst.'],
+      tittel: 'Døme: Tekst med bilete',
+      avsnitt: ['Teksten ligg til venstre og biletet til høgre.', 'Dette er dømetekst.'],
       bilete: bilete('/bilete/brod.jpg', 'Dømebilete: brød'),
     },
     {

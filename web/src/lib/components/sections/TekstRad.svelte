@@ -6,9 +6,10 @@
 </script>
 
 <section class="ramme seksjon seksjon--tett">
-	<h2 class="f-h2">{seksjon.tittel}</h2>
+	{#if seksjon.tittel}<h2 class="f-h2">{seksjon.tittel}</h2>{/if}
 	<div class="hytter-topp">
-		<p class="f-tekst">{seksjon.tekst}</p>
+		{#if seksjon.tekst}<p class="f-tekst">{seksjon.tekst}</p>{/if}
 		<Lenkje lenkje={seksjon.knapp as LenkjeType} />
 	</div>
 </section>
+

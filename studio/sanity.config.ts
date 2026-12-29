@@ -15,6 +15,18 @@ if (projectId === 'tl1nn62y') {
   throw new Error('Fjordly skal ikkje bruke Holmely-prosjektet tl1nn62y.')
 }
 
+function previewOrigin(url: string): string | null {
+  try {
+    const parsed = new URL(url)
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.origin
+  } catch {
+    // Ugyldig førehandsvisings-URL skal ikkje opne Presentation for andre originar.
+  }
+  return null
+}
+
+const previewAllowOrigin = previewOrigin(previewUrl)
+
 export default defineConfig({
   name: 'fjordly',
   title: 'Fjordly',
@@ -33,9 +45,14 @@ export default defineConfig({
       },
       allowOrigins: [
         'http://localhost:3333',
+        'http://localhost:3334',
         'http://localhost:5173',
+        'http://localhost:5174',
         'http://127.0.0.1:3333',
-        'http://127.0.0.1:5173'
+        'http://127.0.0.1:3334',
+        'http://127.0.0.1:5173',
+        'http://127.0.0.1:5174',
+        ...(previewAllowOrigin ? [previewAllowOrigin] : [])
       ],
       resolve: {
         mainDocuments: defineDocuments([

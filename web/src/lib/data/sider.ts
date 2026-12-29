@@ -51,7 +51,7 @@ export const dummySider: Record<string, Side> = {
 			},
 			{
 				_key: 'neste',
-				_type: 'seksjonNeste',
+				_type: 'seksjonLeirliste',
 				tittel: 'Neste på Fjordly',
 				knapp: knapp('Alle leirar og arrangement', '/leirar', 'rosa')
 			},
@@ -94,7 +94,7 @@ export const dummySider: Record<string, Side> = {
 			{
 				_key: 'liste',
 				_type: 'seksjonLeirliste',
-				tittel: 'Kven skal på leir?',
+				tittel: 'Kommande arrangement',
 				fotnote: 'Du kan alltid vere med som vaksenfølgje. Vi har gjerne bruk for ei hand på kjøkenet eller i leirlaget òg.'
 			},
 			{

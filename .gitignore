@@ -20,3 +20,4 @@ studio/.sanity
 
 # Logs
 npm-debug.log*
+.env*

@@ -9,7 +9,12 @@ import {
 } from '#lib/sanity/preview';
 
 function studioOrigins(): string {
-	const origins = new Set(['http://localhost:3333', 'http://127.0.0.1:3333']);
+	const origins = new Set([
+		'http://localhost:3333',
+		'http://localhost:3334',
+		'http://127.0.0.1:3333',
+		'http://127.0.0.1:3334'
+	]);
 	try {
 		const studio = new URL(PUBLIC_SANITY_STUDIO_URL || 'http://localhost:3333');
 		if (studio.protocol === 'http:' || studio.protocol === 'https:') origins.add(studio.origin);

@@ -10,7 +10,6 @@
 	import Leirliste from '#lib/components/sections/Leirliste.svelte';
 	import Matband from '#lib/components/sections/Matband.svelte';
 	import Matval from '#lib/components/sections/Matval.svelte';
-	import NesteListe from '#lib/components/sections/NesteListe.svelte';
 	import Prisliste from '#lib/components/sections/Prisliste.svelte';
 	import SelskapTopp from '#lib/components/sections/SelskapTopp.svelte';
 	import Steg from '#lib/components/sections/Steg.svelte';
@@ -26,20 +25,20 @@
 	const demo = $derived(stegaClean(side.slug) === 'demo');
 	const demoNamn: Record<string, string> = {
 		seksjonHero: 'Hero',
-		seksjonVegar: 'Vegkort',
-		seksjonNeste: 'Nesteliste',
-		seksjonHolme: 'Holme',
-		seksjonBand: 'Band',
-		seksjonLeirliste: 'Leirliste',
-		seksjonTekstRad: 'Tekst og knapp',
+		seksjonVegar: 'Biletkort',
+		seksjonNeste: 'Arrangement',
+		seksjonHolme: 'Bilete og tekst',
+		seksjonBand: 'Fargeband',
+		seksjonLeirliste: 'Arrangement',
+		seksjonTekstRad: 'Tittel og tekst',
 		seksjonHytter: 'Hytter',
 		seksjonBilete: 'Bilete',
-		seksjonMatval: 'Matval',
+		seksjonMatval: 'Tekstkolonnar',
 		seksjonVite: 'Godt å vite',
-		seksjonSelskapTopp: 'Selskapstopp',
-		seksjonTodelt: 'Todelt',
+		seksjonSelskapTopp: 'Sidetopp',
+		seksjonTodelt: 'To kolonnar',
 		seksjonKapasitet: 'Kapasitet',
-		seksjonMatband: 'Matband',
+		seksjonMatband: 'Tekst med bilete',
 		seksjonSteg: 'Steg',
 		seksjonKalender: 'Kalender',
 		seksjonPrisliste: 'Prisliste',
@@ -55,14 +54,12 @@
 		<Hero {seksjon} />
 	{:else if typeAv(seksjon) === 'seksjonVegar'}
 		<Vegar {seksjon} />
-	{:else if typeAv(seksjon) === 'seksjonNeste'}
-		<NesteListe {seksjon} leirar={data.leirar} />
+	{:else if typeAv(seksjon) === 'seksjonNeste' || typeAv(seksjon) === 'seksjonLeirliste'}
+		<Leirliste {seksjon} leirar={data.leirar} />
 	{:else if typeAv(seksjon) === 'seksjonHolme'}
 		<Holme {seksjon} />
 	{:else if typeAv(seksjon) === 'seksjonBand'}
 		<Band {seksjon} />
-	{:else if typeAv(seksjon) === 'seksjonLeirliste'}
-		<Leirliste {seksjon} leirar={data.leirar} />
 	{:else if typeAv(seksjon) === 'seksjonTekstRad'}
 		<TekstRad {seksjon} />
 	{:else if typeAv(seksjon) === 'seksjonHytter'}
